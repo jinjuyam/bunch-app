@@ -1,0 +1,125 @@
+/* ─────────────────────────────────────────────
+   BUNCH 디자인 변수 — 피그마 값 그대로, 여기 한 곳에서만 관리
+   ───────────────────────────────────────────── */
+:root{
+  /* 컬러 · 텍스트 */
+  --c-text-primary:#1e1f21;
+  --c-text-secondary:#34363c;
+  --c-text-tertiary:#4c4f55;
+  --c-text-placeholder:#666970;
+  --c-text-disabled:#81848b;
+  --c-text-muted:#7e828a;
+  --c-text-on-primary:#ffffff;
+  --c-ink:#121726;            /* 버튼·제목 */
+  --c-ink-black:#111111;
+  --c-segment-text:#6b6f78;
+  --c-ruler-label:#9a9a9a;
+
+  /* 컬러 · 배경 */
+  --c-page:#e9edf1;           /* 데스크톱 바깥 배경 */
+  --c-bg-screen:#fefefe;
+  --c-bg-soft:#fbfcfd;        /* 온보딩·시트 배경 */
+  --c-bg-picker:#faf9f9;
+  --c-bg-base:#f5f6f8;
+  --c-surface:#ffffff;
+  --c-surface-elevated:#eeeff2;
+  --c-surface-strong:#e4e6e9;
+  --c-line:#d8dade;
+  --c-line-subtle:#e4e6e9;
+  --c-line-glass:#efefef;
+  --c-segment-border:#ececec;
+  --c-secondary-filled:#282a2f;
+  --c-disabled-filled:#eaeaea;
+  --c-segment-bg:#e6e8ec;
+  --c-btn-secondary:#f0f0f0;
+  --c-primary-subtle:#f6f8ff;
+  --c-tertiary-subtle:#f9f7ff;
+  --c-home-bar:#121726;
+  --c-ruler-minor:#dbe0e8;
+  --c-ruler-item:#8d95a4;
+  --c-dim:rgba(15,15,31,.3);
+  --c-dim-back:rgba(15,15,31,.2);
+  --c-check-off:rgba(15,15,31,.4);
+  --c-photo-selected:rgba(18,18,18,.2);
+  --c-glass:rgba(255,255,255,.6);
+  --c-glass-strong:rgba(255,255,255,.5);
+  --c-select-pill:rgba(30,31,33,.06);
+  --g-photo:linear-gradient(130deg,#e2e9ef 0%,#e3e5e8 100%);
+
+  /* 타이포 (Pretendard) */
+  --font:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --fs-3xl:26px; --lh-3xl:35px;
+  --fs-2xl:24px; --lh-2xl:32px;
+  --fs-xl:22px;  --lh-xl:30px;
+  --fs-lg:20px;  --lh-lg:27px;
+  --fs-md:18px;  --lh-md:24px;
+  --fs-sm:16px;  --lh-sm:22px;
+  --fs-xs:14px;  --lh-xs:19px;
+  --fs-2xs:13px; --lh-2xs:18px;
+  --fs-3xs:12px; --lh-3xs:16px;
+  --fs-4xs:11px; --lh-4xs:15px;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700;
+
+  /* 간격 */
+  --sp-2:2px; --sp-4:4px; --sp-6:6px; --sp-8:8px; --sp-10:10px; --sp-12:12px;
+  --sp-14:14px; --sp-16:16px; --sp-18:18px; --sp-20:20px; --sp-24:24px; --sp-28:28px; --sp-36:36px;
+  --gutter:20px;
+
+  /* 라운드 */
+  --r-8:8px; --r-10:10px; --r-12:12px; --r-14:14px; --r-16:16px; --r-18:18px;
+  --r-20:20px; --r-22:22px; --r-26:26px; --r-32:32px; --r-pill:999px;
+
+  /* 그림자 */
+  --sh-phone:0 24px 64px rgba(15,15,31,.12);
+  --sh-sheet:0 -10px 30px rgba(18,23,38,.08);
+  --sh-glass:0 8px 24px rgba(0,0,0,.08);
+  --sh-glass-inset:inset 0 1px 0 rgba(255,255,255,.9);
+  --sh-pill:0 3px 7.5px rgba(0,0,0,.03);
+
+  /* 기기 여백 (데스크톱 목업 기준 44/34, 폰에서는 아래에서 덮어씀) */
+  --top-inset:44px;
+  --bottom-inset:34px;
+
+  /* ── 인터랙션: 시간·이징 (여기만 바꾸면 전체 조정) ── */
+  --dur-press:120ms;
+  --dur-fast:180ms;
+  --dur-base:320ms;
+  --dur-slow:480ms;
+  --dur-sheet:420ms;
+  --ease-out:cubic-bezier(.22,.8,.24,1);
+  --ease-in-out:cubic-bezier(.45,0,.2,1);
+  --ease-soft:cubic-bezier(.2,.7,.2,1);
+  --press-scale:.97;
+  --push-distance:28px;
+}
+@media (max-width:599px){
+  :root{
+    --top-inset:max(env(safe-area-inset-top),12px);
+    --bottom-inset:max(env(safe-area-inset-bottom),16px);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  :root{ --dur-press:0ms; --dur-fast:0ms; --dur-base:0ms; --dur-slow:0ms; --dur-sheet:0ms; --push-distance:0px; }
+}
+
+/* 텍스트 스타일 */
+.t-3xl-sb{font-size:var(--fs-3xl);line-height:var(--lh-3xl);font-weight:var(--fw-semibold)}
+.t-2xl-b{font-size:var(--fs-2xl);line-height:var(--lh-2xl);font-weight:var(--fw-bold)}
+.t-xl-sb{font-size:var(--fs-xl);line-height:var(--lh-xl);font-weight:var(--fw-semibold)}
+.t-lg-b{font-size:var(--fs-lg);line-height:var(--lh-lg);font-weight:var(--fw-bold)}
+.t-md-sb{font-size:var(--fs-md);line-height:var(--lh-md);font-weight:var(--fw-semibold)}
+.t-md-b{font-size:var(--fs-md);line-height:var(--lh-md);font-weight:var(--fw-bold)}
+.t-sm-sb{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:var(--fw-semibold)}
+.t-sm-m{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:var(--fw-medium)}
+.t-sm-r{font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:var(--fw-regular)}
+.t-xs-sb{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:var(--fw-semibold)}
+.t-xs-m{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:var(--fw-medium)}
+.t-xs-r{font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:var(--fw-regular)}
+.t-2xs-m{font-size:var(--fs-2xs);line-height:var(--lh-2xs);font-weight:var(--fw-medium)}
+.t-2xs-r{font-size:var(--fs-2xs);line-height:var(--lh-2xs);font-weight:var(--fw-regular)}
+.t-3xs-sb{font-size:var(--fs-3xs);line-height:var(--lh-3xs);font-weight:var(--fw-semibold)}
+.t-3xs-m{font-size:var(--fs-3xs);line-height:var(--lh-3xs);font-weight:var(--fw-medium)}
+.t-3xs-r{font-size:var(--fs-3xs);line-height:var(--lh-3xs);font-weight:var(--fw-regular)}
+.t-4xs-b{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-bold)}
+.t-4xs-sb{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-semibold)}
+.t-4xs-m{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-medium)}

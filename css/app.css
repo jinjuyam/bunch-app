@@ -1,0 +1,138 @@
+/* ───────── 기본 ───────── */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--c-page)}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--font);color:var(--c-text-primary);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+p,h1,h2,h3{margin:0}
+button{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;cursor:pointer;text-align:inherit}
+img{display:block}
+:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+
+/* ───────── 폰 틀 ───────── */
+.device{position:relative;overflow:hidden;width:100vw;height:100dvh;background:var(--c-bg-screen);isolation:isolate}
+@media (min-width:600px){.device{width:390px;height:844px;border-radius:40px;box-shadow:var(--sh-phone)}}
+.stage{position:absolute;inset:0;transform-origin:50% 0;transition:transform var(--dur-sheet) var(--ease-out),border-radius var(--dur-sheet) var(--ease-out);overflow:hidden}
+.device.is-recessed .stage{transform:translateY(52px) scale(.92);border-radius:25px}
+.recess-dim{position:absolute;inset:0;z-index:30;background:var(--c-dim-back);opacity:0;pointer-events:none;transition:opacity var(--dur-sheet) var(--ease-out)}
+.device.is-recessed .recess-dim{opacity:1}
+
+/* 상태바·홈 인디케이터: 데스크톱 목업에서만 */
+.status-bar,.home-indicator{display:none}
+@media (min-width:600px){
+  .status-bar{display:block;position:absolute;left:0;top:0;width:100%;height:44px;z-index:60;pointer-events:none}
+  .status-bar .time{position:absolute;left:31.5px;top:15px;width:33px;height:15px}
+  .status-bar .icons{position:absolute;right:14px;top:16px;display:flex;gap:4px;align-items:center}
+  .status-bar .icons img{height:14px}
+  .home-indicator{display:block;position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--c-home-bar);z-index:60;pointer-events:none}
+}
+
+/* ───────── 화면 전환 ───────── */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--c-bg-screen);opacity:0;visibility:hidden;pointer-events:none;will-change:transform,opacity}
+.screen.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.screen.enter-push{animation:enterPush var(--dur-base) var(--ease-out) both}
+.screen.leave-push{animation:leavePush var(--dur-base) var(--ease-out) both;visibility:visible}
+.screen.enter-pop{animation:enterPop var(--dur-base) var(--ease-out) both}
+.screen.leave-pop{animation:leavePop var(--dur-base) var(--ease-out) both;visibility:visible}
+.screen.enter-fade{animation:enterFade var(--dur-slow) var(--ease-soft) both}
+.screen.leave-fade{animation:leaveFade var(--dur-slow) var(--ease-soft) both;visibility:visible}
+@keyframes enterPush{from{opacity:0;transform:translateX(var(--push-distance))}to{opacity:1;transform:none}}
+@keyframes leavePush{from{opacity:1;transform:none}to{opacity:0;transform:translateX(calc(var(--push-distance) * -.5))}}
+@keyframes enterPop{from{opacity:0;transform:translateX(calc(var(--push-distance) * -.5))}to{opacity:1;transform:none}}
+@keyframes leavePop{from{opacity:1;transform:none}to{opacity:0;transform:translateX(var(--push-distance))}}
+@keyframes enterFade{from{opacity:0}to{opacity:1}}
+@keyframes leaveFade{from{opacity:1}to{opacity:0}}
+
+/* ───────── 공통 부품 ───────── */
+/* 누름 반응 */
+.pressable{transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),opacity var(--dur-fast) var(--ease-out)}
+.pressable:active{transform:scale(var(--press-scale))}
+
+/* 버튼 */
+.btn{display:flex;align-items:center;justify-content:center;gap:var(--sp-6);width:100%;height:52px;padding:0 var(--sp-20);border-radius:var(--r-14);font-size:var(--fs-sm);line-height:var(--lh-sm);font-weight:var(--fw-medium);text-align:center}
+.btn-primary{background:var(--c-ink);color:var(--c-text-on-primary)}
+.btn-secondary{background:var(--c-btn-secondary);color:var(--c-ink)}
+.btn[disabled]{background:var(--c-disabled-filled);color:var(--c-text-disabled);cursor:default;transform:none}
+.link-u{text-decoration:underline;text-underline-position:from-font;color:var(--c-text-tertiary)}
+
+/* 헤더 */
+.top-space{flex:none;height:var(--top-inset)}
+.header{position:relative;flex:none;height:52px}
+.header .back{position:absolute;left:var(--gutter);top:14px;width:24px;height:24px}
+.header .back img{width:24px;height:24px}
+.header .title{position:absolute;left:50%;top:calc(50% - 11px);width:240px;margin-left:-120px;text-align:center;color:var(--c-ink)}
+.header .action{position:absolute;right:var(--gutter);top:calc(50% - 9px);color:var(--c-ink)}
+
+/* 섹션 제목 */
+.sec-head{display:flex;flex-direction:column;gap:var(--sp-4)}
+.sec-title-row{display:flex;align-items:center;gap:var(--sp-8);white-space:nowrap}
+.sec-desc{color:var(--c-text-placeholder)}
+
+/* 칩 */
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-4);height:36px;padding:0 var(--sp-14);border-radius:var(--r-18);white-space:nowrap}
+.chip-dashed{background:var(--c-bg-soft);border:1px dashed var(--c-line);color:var(--c-text-placeholder)}
+.chip-filled{background:var(--c-ink);color:var(--c-text-on-primary)}
+.chip-sm{height:32px;padding:0 var(--sp-12);border-radius:var(--r-18);background:var(--c-surface);border:1px solid var(--c-line-subtle);color:var(--c-text-tertiary)}
+.chip-sm.is-on{background:var(--c-secondary-filled);border-color:var(--c-secondary-filled);color:var(--c-text-on-primary);padding:0 11px}
+
+/* 토글 */
+.switch{position:relative;flex:none;width:50px;height:24px;border-radius:16px;background:var(--c-ink);transition:background-color var(--dur-base) var(--ease-out)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:16px;background:var(--c-surface);transform:translateX(26px);transition:transform var(--dur-base) var(--ease-out)}
+.switch[aria-checked="false"]{background:var(--c-line)}
+.switch[aria-checked="false"]::after{transform:none}
+
+/* 선택 표시(체크 동그라미) */
+.check{position:absolute;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:12px;border:1.5px solid var(--c-text-on-primary);background:var(--c-check-off);transition:background-color var(--dur-fast) var(--ease-out)}
+.check img{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity var(--dur-fast) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.is-selected .check,.check.is-on{background:var(--c-secondary-filled)}
+.is-selected .check img,.check.is-on img{opacity:1;transform:none}
+
+/* 오버레이 · 딤 · 시트 · 팝오버 */
+.overlay{position:absolute;inset:0;z-index:40;visibility:hidden;pointer-events:none;transition:visibility 0s linear var(--dur-sheet)}
+.overlay.is-open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.dim{position:absolute;inset:0;background:var(--c-dim);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);opacity:0;transition:opacity var(--dur-sheet) var(--ease-out)}
+.overlay.is-open .dim{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--c-bg-screen);border-radius:var(--r-32) var(--r-32) 0 0;transform:translateY(100%);transition:transform var(--dur-sheet) var(--ease-out);will-change:transform}
+.overlay.is-open .sheet{transform:none}
+.grab{flex:none;width:36px;height:4px;margin:0 auto;border-radius:2px;background:var(--c-line)}
+.popover{position:absolute;left:50%;top:50%;width:310px;max-width:calc(100% - 80px);background:var(--c-surface);border-radius:var(--r-20);opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity var(--dur-base) var(--ease-out),transform var(--dur-base) var(--ease-out)}
+.overlay.is-open .popover{opacity:1;transform:translate(-50%,-50%)}
+.sheet-bottom{flex:none;height:var(--bottom-inset)}
+
+/* 하단 내비게이션 (탭바) */
+.tabnav{position:absolute;left:var(--gutter);right:var(--gutter);bottom:max(var(--sp-16),calc(var(--bottom-inset) - 12px));z-index:5;display:flex;gap:10px;height:64px}
+.glass{position:relative;border:1px solid #fefefe;border-radius:var(--r-32);background:var(--c-glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:var(--sh-glass),var(--sh-glass-inset)}
+.tabbar{flex:1 1 0;min-width:0;display:flex;padding:var(--sp-6)}
+.tabbar .pill{position:absolute;top:6px;left:6px;height:52px;width:calc((100% - 12px) / 3);border-radius:var(--r-26);background:var(--c-select-pill);transition:transform var(--dur-base) var(--ease-out)}
+.tab{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:var(--r-26);color:var(--c-text-tertiary)}
+.tab img{width:22px;height:22px}
+.tab .on{display:none}
+.tab.is-on{color:var(--c-text-primary);font-weight:var(--fw-bold)}
+.tab.is-on .on{display:block}
+.tab.is-on .off{display:none}
+.tab-plus{flex:none;width:64px;display:flex;align-items:center;justify-content:center;border-color:var(--c-line-subtle)}
+.tab-plus img{width:26px;height:26px}
+
+/* 사진 박스 (그라데이션 + 하이라이트 + 누끼 사진) */
+.photo-box{position:relative;overflow:hidden;background:var(--c-surface-elevated)}
+.photo-box .pb-grad{position:absolute;top:-1.81%;right:0;bottom:-24.7%;left:-6.02%;background:var(--g-photo)}
+.photo-box .pb-hl1{position:absolute;top:-54.22%;right:-6.63%;bottom:-18.07%;left:-65.66%;width:auto;height:auto}
+.photo-box .pb-hl2{position:absolute;top:35.54%;right:-11.45%;bottom:-9.04%;left:37.95%;width:auto;height:auto}
+.photo-box .pb-hl1 img,.photo-box .pb-hl2 img{width:100%;height:100%}
+.photo-box .pb-img{position:absolute;left:50%;top:50%;object-fit:cover}
+
+/* 배경 글로우 (회전 벡터) */
+.glow{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.glow-inner{position:relative;flex:none}
+.glow-inner img{position:absolute;max-width:none}
+
+/* 스크롤 영역 */
+.scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* 하단 고정 바 */
+.bottom-bar{flex:none;padding:var(--sp-12) var(--gutter) var(--bottom-inset);background:var(--c-surface)}
+
+/* 등장 효과 */
+.reveal{animation:reveal var(--dur-slow) var(--ease-out) both}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pop-in{animation:popIn var(--dur-base) var(--ease-out) both}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}

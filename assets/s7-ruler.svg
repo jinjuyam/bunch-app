@@ -1,0 +1,126 @@
+<svg width="390" height="60" viewBox="0 0 390 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="390" height="60" fill="#EEF0F2"/>
+<g id="&#234;&#181;&#172;&#237;&#152;&#132;">
+<path d="M-4774 -1047C-4774 -1048.1 -4773.1 -1049 -4772 -1049H3273C3274.1 -1049 3275 -1048.1 3275 -1047V2735C3275 2736.1 3274.1 2737 3273 2737H-4772C-4773.1 2737 -4774 2736.1 -4774 2735V-1047Z" fill="#636363"/>
+<path d="M-4772 -1049V-1048H3273V-1049V-1050H-4772V-1049ZM3275 -1047H3274V2735H3275H3276V-1047H3275ZM3273 2737V2736H-4772V2737V2738H3273V2737ZM-4774 2735H-4773V-1047H-4774H-4775V2735H-4774ZM-4772 2737V2736C-4772.55 2736 -4773 2735.55 -4773 2735H-4774H-4775C-4775 2736.66 -4773.66 2738 -4772 2738V2737ZM3275 2735H3274C3274 2735.55 3273.55 2736 3273 2736V2737V2738C3274.66 2738 3276 2736.66 3276 2735H3275ZM3273 -1049V-1048C3273.55 -1048 3274 -1047.55 3274 -1047H3275H3276C3276 -1048.66 3274.66 -1050 3273 -1050V-1049ZM-4772 -1049V-1050C-4773.66 -1050 -4775 -1048.66 -4775 -1047H-4774H-4773C-4773 -1047.55 -4772.55 -1048 -4772 -1048V-1049Z" fill="black" fill-opacity="0.1"/>
+<g id="S7 &#194;&#183; &#234;&#179;&#181;&#234;&#176;&#156; &#236;&#187;&#172;&#235;&#160;&#137;&#236;&#133;&#152; &#236;&#131;&#129;&#236;&#132;&#184;">
+<rect width="390" height="844" transform="translate(0 -769)" fill="#FEFEFE"/>
+<g id="progress-frequency" clip-path="url(#clip0_442_629)">
+<rect id="minor-tick" x="2.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_2" x="6.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_3" x="11.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_4" x="15.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_5" x="19.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_6" x="23.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_7" x="27.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_8" x="31.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_9" x="36.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_10" x="40.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_11" x="44.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_12" x="48.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_13" x="52.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_14" x="56.875" y="51" width="2" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_15" x="65.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_16" x="69.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_17" x="73.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_18" x="77.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_19" x="81.875" y="49" width="2" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_20" x="86.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_21" x="90.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_22" x="94.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_23" x="102.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_24" x="107.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_25" x="111.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_26" x="115.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_27" x="119.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_28" x="123.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_29" x="127.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_30" x="132.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_31" x="136.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_32" x="140.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_33" x="144.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_34" x="148.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_35" x="152.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_36" x="157.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_37" x="161.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_38" x="165.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_39" x="169.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_40" x="173.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_41" x="177.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_42" x="182.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_43" x="186.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_44" x="198.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_45" x="202.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_46" x="207.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_47" x="211.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_48" x="215.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_49" x="219.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_50" x="223.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_51" x="227.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_52" x="232.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_53" x="236.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_54" x="240.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_55" x="244.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_56" x="248.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_57" x="252.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_58" x="257.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_59" x="261.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_60" x="265.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_61" x="269.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_62" x="273.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_63" x="277.875" y="52" width="2" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_64" x="282.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_65" x="286.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_66" x="290.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_67" x="294.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_68" x="298.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_69" x="302.875" y="53" width="2" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_70" x="307.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_71" x="311.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_72" x="315.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_73" x="319.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_74" x="323.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_75" x="328.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_76" x="332.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_77" x="336.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_78" x="340.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_79" x="344.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_80" x="348.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_81" x="353.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_82" x="357.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_83" x="361.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_84" x="365.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="minor-tick_85" x="369.875" y="51" width="1" height="6" fill="#DBE0E8"/>
+<rect id="minor-tick_86" x="373.875" y="49" width="1" height="8" fill="#DBE0E8"/>
+<rect id="minor-tick_87" x="378.875" y="47" width="1" height="10" fill="#DBE0E8"/>
+<rect id="minor-tick_88" x="382.875" y="52" width="1" height="5" fill="#DBE0E8"/>
+<rect id="minor-tick_89" x="386.875" y="53" width="1" height="4" fill="#DBE0E8"/>
+<rect id="item-tick" x="162" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_2" x="131" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_3" x="99" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_4" x="62" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_5" x="225" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_6" x="256" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_7" x="287" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_8" x="318" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_9" x="350" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="item-tick_10" x="381" y="37" width="2" height="20" fill="#8D95A4"/>
+<rect id="current-line" x="193" y="21" width="2" height="40" fill="#111111"/>
+<g id="value-row" clip-path="url(#clip1_442_629)">
+<g id="position">
+<path d="M180.395 14.1074C178.59 14.1074 177.537 12.6572 177.537 10.1113C177.537 7.58691 178.611 6.11523 180.395 6.11523C182.178 6.11523 183.252 7.58691 183.252 10.1113C183.252 12.6572 182.188 14.1074 180.395 14.1074ZM180.395 13.0869C181.447 13.0869 182.07 12.0557 182.07 10.1113C182.07 8.17773 181.437 7.11426 180.395 7.11426C179.353 7.11426 178.719 8.17773 178.719 10.1113C178.719 12.0557 179.342 13.0869 180.395 13.0869ZM187.339 14.1074C185.867 14.1074 184.761 13.2051 184.707 11.9697H185.857C185.921 12.6357 186.555 13.1191 187.339 13.1191C188.284 13.1191 188.961 12.4316 188.961 11.5078C188.961 10.5625 188.263 9.875 187.285 9.86426C186.662 9.86426 186.19 10.0684 185.921 10.5518H184.804L185.309 6.22266H189.713V7.23242H186.286L186.029 9.41309H186.104C186.426 9.10156 186.974 8.88672 187.565 8.88672C189.026 8.88672 190.111 9.97168 190.111 11.4756C190.111 13.0117 188.961 14.1074 187.339 14.1074Z" fill="#111111"/>
+<path d="M197.469 5.85742L194.966 15.1709H193.945L196.448 5.85742H197.469ZM204.386 6.22266V14H203.194V7.4043H203.151L201.292 8.61816V7.49023L203.226 6.22266H204.386ZM206.583 14V13.1406L209.279 10.4229C210.128 9.53125 210.557 9.03711 210.557 8.36035C210.557 7.59766 209.934 7.10352 209.118 7.10352C208.258 7.10352 207.7 7.65137 207.7 8.47852H206.583C206.572 7.06055 207.657 6.11523 209.139 6.11523C210.643 6.11523 211.674 7.06055 211.685 8.32812C211.674 9.19824 211.266 9.88574 209.805 11.3252L208.226 12.9258V12.9902H211.814V14H206.583Z" fill="#9A9A9A"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_442_629">
+<rect width="390" height="60" fill="white"/>
+</clipPath>
+<clipPath id="clip1_442_629">
+<rect width="36" height="14" fill="white" transform="translate(177 3)"/>
+</clipPath>
+</defs>
+</svg>
