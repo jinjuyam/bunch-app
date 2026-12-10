@@ -13,11 +13,6 @@
 </head>
 <body>
 <div class="device" id="device">
-  <div class="status-bar" aria-hidden="true">
-    <img class="time" src="assets/sb-time.svg" alt="">
-    <div class="icons"><img src="assets/sb-signal.svg" alt=""><img src="assets/sb-wifi.svg" alt=""><img src="assets/sb-battery.svg" alt=""></div>
-  </div>
-
   <div class="stage" id="stage">
 
     <!-- ═════ S0 스플래시 ═════ -->
@@ -30,14 +25,20 @@
 
     <!-- ═════ S1 온보딩 ═════ -->
     <section class="screen" id="s-onboarding" aria-label="온보딩">
-      <div class="glow glow-a ob-g" aria-hidden="true"><div class="glow-inner"><img src="assets/onboarding-glow.svg" alt=""></div></div>
       <div class="ob-content">
-        <p class="ob-pill t-sm-m">환영해요!</p>
-        <h1 class="ob-title t-3xl-sb">흩어진 취향을 모아,<br>나만의 컬렉션으로</h1>
-        <p class="ob-sub t-xs-r">사진 한 장으로 첫 수집품을 등록해 보세요.</p>
-        <div class="ob-visual"><img src="assets/onboarding-collection.png" alt="카메라, LP, 카세트, 게임기 등 빈티지 수집품 모음" width="390" height="390"></div>
-        <button class="btn btn-primary ob-cta pressable" type="button" data-open="method">첫 수집품 등록하기</button>
-        <button class="ob-later link-u t-xs-r" type="button" data-dead="나중에 할게요">나중에 할게요</button>
+        <div class="ob-text">
+          <p class="ob-pill t-sm-m">환영해요!</p>
+          <h1 class="ob-title t-3xl-sb">흩어진 취향을 모아,<br>나만의 컬렉션으로</h1>
+          <p class="ob-sub t-xs-r">사진 한 장으로 첫 수집품을 등록해 보세요.</p>
+        </div>
+        <div class="ob-visual">
+          <div class="glow glow-a ob-glow" aria-hidden="true"><div class="glow-inner"><img src="assets/onboarding-glow.svg" alt=""></div></div>
+          <img class="ob-ring" src="assets/ring.webp" alt="카메라, LP, 카세트, 게임기 등 빈티지 수집품이 둥글게 놓인 모습" width="1000" height="1000">
+        </div>
+        <div class="ob-actions">
+          <button class="btn btn-primary ob-cta pressable" type="button" data-open="method">첫 수집품 등록하기</button>
+          <button class="ob-later link-u t-xs-r" type="button" data-dead="나중에 할게요">나중에 할게요</button>
+        </div>
       </div>
     </section>
 
@@ -55,8 +56,9 @@
               <div class="pb-grad"></div>
               <div class="pb-hl1"><img src="assets/hl-1.svg" alt=""></div>
               <div class="pb-hl2"><img src="assets/hl-2.svg" alt=""></div>
-              <img class="pb-img" src="assets/photos/camera-cutout.png" alt="파나소닉 루믹스 FX77 사진">
-              <button class="eraser pressable" type="button" data-dead="원본 전환" aria-label="원본 전환"><img src="assets/icon-eraser-12.svg" alt="" width="12" height="12"></button>
+              <img class="pb-img" id="recog-img" src="assets/photos/camera-cutout.png" alt="고른 사진 (배경 지움)">
+              <img class="pb-orig" id="recog-orig" src="assets/photos/camera-1.png" alt="고른 사진 (원본)">
+              <button class="eraser pressable" type="button" id="eraser" aria-label="배경 지우기" aria-pressed="true"><img class="on" src="assets/icon-eraser-16-on.svg" alt="" width="16" height="16"><img class="off" src="assets/icon-eraser-16-off.svg" alt="" width="16" height="16"></button>
             </div>
             <div class="recog-info">
               <div class="top">
@@ -70,18 +72,12 @@
         </div>
 
         <div class="add-sec">
-          <div class="sec-head"><p class="t-sm-sb">사진 추가</p><p class="sec-desc t-2xs-r">사용하는 모습, 뒷면, 흠집도 좋아요</p></div>
+          <div class="sec-head"><p class="t-sm-sb">사진 추가</p><p class="sec-desc t-xs-r">사용하는 모습, 뒷면, 흠집도 좋아요</p></div>
           <div class="thumbs" id="thumbs">
             <div class="thumb thumb-main" id="thumb-main" hidden>
-              <div class="photo-box">
-                <div class="pb-grad"></div>
-                <div class="pb-hl1"><img src="assets/hl-1.svg" alt=""></div>
-                <div class="pb-hl2"><img src="assets/hl-2.svg" alt=""></div>
-                <img class="pb-img" src="assets/photos/camera-cutout.png" alt="대표 사진">
-              </div>
+              <div class="photo-box"><div class="pb-grad"></div><div class="pb-hl1"><img src="assets/hl-1.svg" alt=""></div><div class="pb-hl2"><img src="assets/hl-2.svg" alt=""></div><img class="pb-img" id="thumb-main-img" src="assets/photos/camera-cutout.png" alt="대표 사진 (배경 지움)"><img class="pb-orig" id="thumb-main-orig" src="assets/photos/camera-1.png" alt="대표 사진 (원본)"></div>
               <span class="rep-badge t-4xs-sb">대표</span>
             </div>
-            <div class="thumb" id="thumb-second" hidden><img class="ph" src="assets/photos/p2.png" alt="추가한 사진"></div>
             <button class="thumb thumb-add pressable" type="button" id="thumb-add" aria-label="사진 추가">
               <img src="assets/icon-plus-20.svg" alt="" width="20" height="20">
               <span class="t-xs-m" id="photo-count">1 / 5</span>
@@ -91,8 +87,8 @@
 
         <div class="add-sec">
           <div class="sec-head">
-            <div class="sec-title-row"><p class="t-sm-sb">어느 컬렉션에 보관할까요?</p><p class="t-2xs-r" style="color:var(--c-text-disabled)">선택</p></div>
-            <p class="sec-desc t-2xs-r">안 고르면 전체에만 보관돼요</p>
+            <div class="sec-title-row"><p class="t-sm-sb">어느 컬렉션에 보관할까요?</p><p class="opt t-2xs-r">선택</p></div>
+            <p class="sec-desc t-xs-r">안 고르면 전체에만 보관돼요</p>
           </div>
           <div class="chips" id="col-chips">
             <button class="chip chip-filled t-xs-m pop-in" type="button" id="chip-y2k" hidden>Y2K Digicams</button>
@@ -102,16 +98,16 @@
 
         <button class="record-card pressable" type="button" data-go="record">
           <div class="txt">
-            <div class="sec-title-row"><p class="t-sm-sb" style="color:var(--c-ink)">소장 기록</p><p class="opt t-2xs-r">선택</p></div>
+            <div class="sec-title-row"><p class="t-sm-sb">소장 기록</p><p class="opt t-2xs-r">선택</p></div>
             <p class="empty t-2xs-r" id="rec-empty">구매일 · 가격 · 상태 · 애정도 · 메모</p>
-            <p class="sum t-2xs-m" id="rec-sum" hidden>오늘 · 상태 양호 · 아끼는 수집품</p>
-            <p class="hint t-4xs-r" id="rec-hint" hidden style="font-size:var(--fs-4xs);line-height:var(--lh-4xs)">가격, 이야기도 기록할 수 있어요</p>
+            <p class="sum t-xs-m" id="rec-sum" hidden>오늘 · 상태 양호 · 아끼는 수집품</p>
+            <p class="hint t-3xs-r" id="rec-hint" hidden>가격, 이야기도 기록할 수 있어요</p>
           </div>
           <img src="assets/icon-arrow-right-24.svg" alt="" width="24" height="24">
         </button>
 
         <div class="share-row">
-          <div class="txt"><p class="t-sm-sb" style="color:var(--c-ink)">다른 컬렉터에게도 보여주기</p><p class="sec-desc t-2xs-r">다른 컬렉터들이 구경할 수 있어요</p></div>
+          <div class="txt"><p class="t-sm-sb">다른 컬렉터에게도 보여주기</p><p class="sec-desc t-xs-r">다른 컬렉터들이 구경할 수 있어요</p></div>
           <button class="switch" type="button" role="switch" aria-checked="true" aria-label="다른 컬렉터에게도 보여주기" data-toggle></button>
         </div>
       </div>
@@ -124,39 +120,39 @@
       <div class="header">
         <button class="back pressable" type="button" data-back aria-label="뒤로"><img src="assets/icon-back.svg" alt=""></button>
         <h1 class="title t-md-sb">소장 기록</h1>
-        <button class="action t-xs-sb pressable" type="button" data-back>완료</button>
+        <button class="action t-sm-sb pressable" type="button" data-back>완료</button>
       </div>
       <div class="scroll rec-scroll">
         <div class="field-wrap">
-          <p class="t-sm-sb">구매일</p>
-          <button class="field pressable" type="button" data-type="2024. 3. 12"><img src="assets/icon-calendar-20.svg" alt="" width="20" height="20"><span class="t-xs-r val">2024. 3. 12</span></button>
+          <label class="t-xs-sb" for="rec-date">구매일</label>
+          <div class="field"><img src="assets/icon-calendar-20.svg" alt="" width="20" height="20"><input class="rec-in" id="rec-date" type="text" placeholder="언제부터 갖고 있었나요?" autocomplete="off"></div>
         </div>
         <div class="field-wrap">
-          <div class="rec-label"><span class="lk"><span class="t-sm-sb">구매가</span><img src="assets/icon-lock-16.svg" alt="" width="16" height="16"></span><span class="d t-2xs-r">구매가는 나만 봐요</span></div>
-          <button class="field pressable" type="button" data-type="120,000원"><span class="t-xs-r val">120,000원</span></button>
+          <div class="rec-label"><span class="lk"><label class="t-xs-sb" for="rec-price">구매가</label><img src="assets/icon-lock-16.svg" alt="" width="16" height="16"></span><span class="d t-2xs-r">구매가는 나만 봐요</span></div>
+          <div class="field"><input class="rec-in" id="rec-price" type="text" inputmode="numeric" placeholder="얼마에 샀나요?" autocomplete="off"></div>
         </div>
         <div class="field-wrap">
-          <p class="t-sm-sb">상태</p>
-          <div class="segment" role="radiogroup" aria-label="상태" id="segment">
+          <p class="t-xs-sb">상태</p>
+          <div class="segment is-empty" role="radiogroup" aria-label="상태" id="segment">
             <span class="thumb-seg" aria-hidden="true"></span>
             <button class="seg" type="button" role="radio" aria-checked="false">최상</button>
-            <button class="seg is-on" type="button" role="radio" aria-checked="true">양호</button>
+            <button class="seg" type="button" role="radio" aria-checked="false">양호</button>
             <button class="seg" type="button" role="radio" aria-checked="false">보통</button>
           </div>
         </div>
         <div class="love">
-          <div class="txt"><p class="t-sm-sb">애정도</p><p class="d t-2xs-r" id="love-text">아끼는 수집품이에요</p></div>
+          <div class="txt"><p class="t-xs-sb">애정도</p><p class="d t-xs-r" id="love-text">아끼는 수집품이에요</p></div>
           <div class="hearts" id="hearts" role="radiogroup" aria-label="애정도">
-            <button class="heart is-on" type="button" aria-label="1점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
-            <button class="heart is-on" type="button" aria-label="2점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
-            <button class="heart is-on" type="button" aria-label="3점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
-            <button class="heart is-on" type="button" aria-label="4점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
-            <button class="heart" type="button" aria-label="5점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
+            <button class="heart" type="button" role="radio" aria-label="1점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
+            <button class="heart" type="button" role="radio" aria-label="2점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
+            <button class="heart" type="button" role="radio" aria-label="3점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
+            <button class="heart" type="button" role="radio" aria-label="4점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
+            <button class="heart" type="button" role="radio" aria-label="5점"><img class="off" src="assets/heart-off.svg" alt=""><img class="on" src="assets/heart-on.svg" alt=""></button>
           </div>
         </div>
         <div class="field-wrap">
-          <p class="t-sm-sb">메모</p>
-          <button class="memo pressable" type="button" data-type="중고 장터에서 구한 첫 민트 디카, 사진 색감 뽀용하고 너무 예뻐서 만족스러움"><span class="val">중고 장터에서 구한 첫 민트 디카, 사진 색감 뽀용하고 너무 예뻐서 만족스러움</span></button>
+          <label class="t-xs-sb" for="rec-memo">메모</label>
+          <textarea class="memo rec-in" id="rec-memo" rows="2" placeholder="이 물건에 얽힌 이야기를 적어 주세요"></textarea>
         </div>
       </div>
     </section>
@@ -196,31 +192,67 @@
     <!-- ═════ S7 공개 컬렉션 상세 (Blue Lover) ═════ -->
     <section class="screen" id="s-detail" aria-label="Blue Lover 컬렉션">
       <div class="detail-canvas">
-        <div class="glow glow-b" aria-hidden="true"><div class="glow-inner"><img src="assets/s7-glow.svg" alt=""></div></div>
-        <button class="detail-close glass pressable" type="button" data-back aria-label="닫기"><img src="assets/icon-x-16b.svg" alt=""></button>
+        <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
+        <button class="detail-close pressable" type="button" data-back aria-label="닫기"><span class="glass close-glass"><img src="assets/icon-x-16b.svg" alt=""></span></button>
         <div class="detail-info">
           <h1 class="t t-2xl-b">Blue Lover</h1>
-          <p class="d t-2xs-r">실버 디카만 모은 컬렉션</p>
-          <div class="detail-author t-3xs-r"><img src="assets/avatar-soo.svg" alt="">@soo · 수집품 12</div>
+          <p class="d t-2xs-r">온통 파란색으로 채운 컬렉션</p>
+          <div class="detail-author t-3xs-r"><img src="assets/avatar-soo.svg" alt="">@soo · 수집품 5</div>
         </div>
         <div class="detail-actions">
           <button class="act-btn t-2xs-m pressable" type="button" data-dead="탐내기"><img src="assets/icon-heart-16.svg" alt="">탐내기 52</button>
-          <button class="act-btn t-2xs-m pressable" type="button" data-dead="댓글"><img src="assets/icon-chat-16.svg" alt="">댓글 4</button>
+          <button class="act-btn t-2xs-m pressable" type="button" data-open="comments"><img src="assets/icon-chat-16.svg" alt=""><span id="cm-btn-label">댓글 3</span></button>
         </div>
-        <img class="d-card d-card-left" src="assets/s7-card-left.png" alt="">
-        <img class="d-card d-card-right" src="assets/s7-card-right.png" alt="">
-        <img class="d-card d-card-center" src="assets/s7-card-center.png" alt="No.05 파나소닉 루믹스 FX77 카드 · 같은 모델">
-        <div class="item-info">
-          <h2 class="t-md-b">파나소닉 루믹스 FX77</h2>
-          <p class="d t-2xs-r">2011 · 카메라 · 상태 양호</p>
-          <div class="wish t-3xs-r"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span>3명이 위시에 담았어요</div>
-          <button class="rec-chip t-xs-m pressable" type="button" data-dead="soo의 기록 보기">soo의 기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
+        <!-- 카드 캐러셀: 카드는 JS가 D_ITEMS로 만듦 -->
+        <div class="d-stage" id="d-stage" aria-roledescription="carousel" aria-label="수집품"><div class="d-track" id="d-track"></div></div>
+        <div class="item-info" id="item-info" aria-live="polite">
+          <h2 class="t-md-b" id="ii-name">파나소닉 루믹스 FX77</h2>
+          <p class="d t-2xs-r" id="ii-meta">2011 · 카메라 · 상태 양호</p>
+          <div class="wish t-3xs-r" id="ii-wish"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span id="ii-wish-t">3명이 위시에 담았어요</span></div>
+          <button class="rec-chip t-xs-m pressable" type="button" data-dead="soo의 기록 보기" id="ii-rec">soo의 기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
         </div>
-        <div class="ruler" id="ruler" aria-hidden="true"><span class="cur"></span><span class="val"><b>05</b> / 12</span></div>
+        <div class="ruler" id="ruler" aria-hidden="true"><div class="ruler-track" id="ruler-track"></div><span class="cur"></span><span class="val"><b class="num"><span id="ruler-num">03</span></b> / <span id="ruler-total">05</span></span></div>
       </div>
     </section>
 
     <!-- ═════ 컬렉션 탭 ═════ -->
+    <!-- ═════ 내 컬렉션 보기 (823:7684) ═════ -->
+    <section class="screen" id="s-mycol" aria-label="내 컬렉션 Y2K Digicams">
+      <div class="detail-canvas">
+        <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
+        <div class="mc-header">
+          <button class="mc-back pressable" type="button" data-go="collection" aria-label="뒤로"><img src="assets/icon-back.svg" alt=""></button>
+          <button class="mc-more pressable" type="button" data-dead="더보기" aria-label="더보기"><img src="assets/icon-more-24.svg" alt=""></button>
+        </div>
+        <div class="detail-info">
+          <h1 class="t t-2xl-b">Y2K Digicams</h1>
+          <p class="d t-2xs-r">취향이 하나씩 모이고 있어요</p>
+          <div class="detail-author t-3xs-r">수집품 1 · 컬렉션 1</div>
+        </div>
+        <div class="detail-actions">
+          <button class="mc-chip pressable" type="button" data-dead="전체"><span class="k">전체</span> <span class="n">1</span></button>
+          <button class="mc-chip is-on pressable" type="button" aria-pressed="true"><span class="k">Y2K Digicams</span> <span class="n">1</span></button>
+        </div>
+        <div class="mc-stage">
+          <div class="mc-add" aria-hidden="true"><span class="glass mc-plus-lg"><img src="assets/icon-plus-26.svg" alt=""></span></div>
+          <div class="dc mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
+            <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+            <img class="dc-img" src="assets/s7/item-3.png" alt="" draggable="false">
+            <span class="dc-tag t-3xs-m">NEW</span>
+            <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
+          </div>
+          <button class="glass mc-plus pressable" type="button" data-open="method" aria-label="수집품 추가"><img src="assets/icon-plus-20b.svg" alt=""></button>
+        </div>
+        <div class="item-info">
+          <h2 class="t-md-b">파나소닉 루믹스 FX77</h2>
+          <p class="d t-2xs-r">2011 · 카메라 · 상태 양호</p>
+          <button class="wish mc-wish t-2xs-r pressable" type="button" data-go="model"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span class="mc-wish-t">같은 수집품 가진 컬렉터 128명<img src="assets/icon-chevron-s7.svg" alt=""></span></button>
+          <button class="rec-chip t-xs-m pressable" type="button" data-dead="기록 보기">기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
+        </div>
+        <div class="ruler mc-ruler" aria-hidden="true"><div class="ruler-track" id="mc-ruler-track"></div><span class="cur"></span><span class="val"><b class="num"><span>01</span></b> / <span>01</span></span></div>
+      </div>
+    </section>
+
     <section class="screen tab-screen" id="s-collection" aria-label="컬렉션">
       <div class="top-space"></div>
       <h1 class="tab-title t-xl-sb">컬렉션</h1>
@@ -262,14 +294,14 @@
             <img src="assets/icon-chevron-right.svg" alt="" width="20" height="20">
           </button>
         </div>
-        <button class="method-close link-u t-sm-r" type="button" data-close>닫기</button>
+        <button class="method-close link-u t-xs-r" type="button" data-close>닫기</button>
       </div>
-      <div class="sheet-bottom"></div>
     </div>
   </div>
 
-  <!-- ═════ 오버레이: 사진 고르기 시트 (S1-1) ═════ -->
+  <!-- ═════ 오버레이: 사진 고르기 시트 (S2) ═════ -->
   <div class="overlay" id="o-picker" role="dialog" aria-modal="true" aria-label="최근 항목">
+    <div class="dim"></div>
     <div class="sheet picker-sheet">
       <div class="picker-grab"><div class="grab"></div></div>
       <div class="picker-head">
@@ -279,7 +311,7 @@
       <div class="picker-info">
         <div class="info-card">
           <img src="assets/icon-sparkling.svg" alt="" width="20" height="20">
-          <div class="t"><p class="t-sm-sb">물건이 잘 보이는 사진 한 장을 골라주세요</p><p class="d t-2xs-r">다른 사진은 다음 화면에서 더 넣을 수 있어요</p></div>
+          <div class="t"><p class="t-sm-sb" id="picker-guide">물건이 잘 보이는 사진 한 장을 골라주세요</p><p class="d t-2xs-r">다른 사진은 다음 화면에서 더 넣을 수 있어요</p></div>
         </div>
       </div>
       <div class="scroll picker-grid" id="picker-grid"></div>
@@ -287,12 +319,15 @@
     </div>
   </div>
 
+  <!-- ═════ 토스트 ═════ -->
+  <div class="toast t-xs-r" id="toast" role="status" aria-live="polite"></div>
+
   <!-- ═════ 오버레이: 사진 살펴보는 중 (S2-2) ═════ -->
   <div class="overlay" id="o-scan" role="dialog" aria-modal="true" aria-labelledby="scan-title">
     <div class="dim"></div>
     <div class="popover scan-pop">
       <div class="scan-photo">
-        <img src="assets/photos/scan.png" alt="고른 사진">
+        <img id="scan-img" src="assets/photos/camera-1.png" alt="고른 사진">
         <i class="corner c-h c-tl"></i><i class="corner c-v c-tl"></i>
         <i class="corner c-h c-tr-h"></i><i class="corner c-v c-tr-v"></i>
         <i class="corner c-h c-bl-h"></i><i class="corner c-v c-bl-v"></i>
@@ -330,6 +365,19 @@
   </div>
 
   <!-- ═════ 오버레이: 등록 완료 시트 (S5) ═════ -->
+  <div class="overlay" id="o-comments" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="dim" data-close></div>
+    <div class="sheet cm-sheet">
+      <div class="cm-grab" aria-hidden="true"></div>
+      <div class="cm-head"><h2 class="cm-title" id="cm-title">댓글</h2><span class="cm-count" id="cm-count">3</span></div>
+      <ul class="cm-list" id="cm-list"></ul>
+      <form class="cm-form" id="cm-form" autocomplete="off">
+        <input class="cm-input" id="cm-input" type="text" maxlength="80" placeholder="이 컬렉션에 한 줄 남기기" aria-label="댓글 입력">
+        <button class="cm-submit pressable" type="submit">남기기</button>
+      </form>
+    </div>
+  </div>
+
   <div class="overlay" id="o-done" role="dialog" aria-modal="true" aria-labelledby="done-title">
     <div class="dim"></div>
     <div class="sheet done-sheet">
@@ -337,23 +385,21 @@
       <div class="done-body">
         <div class="done-hero">
           <div class="done-stack">
-            <img class="done-back" src="assets/done-photo-back.png" alt="">
-            <img class="done-front" src="assets/done-photo-front.png" alt="등록한 수집품 사진">
+            <div class="done-back"><img class="done-back-img" id="done-back-img" src="assets/photos/camera-1.png" alt=""></div>
+            <div class="done-front"><div class="photo-box done-photo"><div class="pb-grad"></div><div class="pb-hl1"><img src="assets/hl-1.svg" alt=""></div><div class="pb-hl2"><img src="assets/hl-2.svg" alt=""></div><img class="pb-img" id="done-cut" src="assets/photos/camera-cutout.png" alt="등록한 수집품 사진"></div></div>
           </div>
           <span class="done-check"><img src="assets/icon-check-20.svg" alt="" width="20" height="20"></span>
           <div class="done-head"><h2 class="t-lg-b" id="done-title">Y2K Digicams에 담았어요</h2><p class="d t-xs-r">파나소닉 루믹스 FX77 · 2011</p></div>
         </div>
         <img class="done-box" src="assets/collector-box.png" alt="128명 · 나와 같은 수집품을 소장한 컬렉터">
         <div class="done-btns">
-          <button class="btn btn-primary pressable" type="button" data-go="model">같은 취향의 컬렉터 만나기</button>
-          <button class="btn btn-secondary pressable" type="button" data-go="collection">내 컬렉션 보기</button>
+          <button class="btn btn-primary pressable" type="button" data-go="model">같은 수집품 가진 컬렉터 보기</button>
+          <button class="btn btn-secondary pressable" type="button" data-go="mycol">내 컬렉션 보기</button>
         </div>
       </div>
-      <div class="sheet-bottom"></div>
     </div>
   </div>
 
-  <div class="home-indicator" aria-hidden="true"></div>
 </div>
 <script src="js/app.js"></script>
 </body>

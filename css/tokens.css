@@ -37,6 +37,11 @@
   --c-home-bar:#121726;
   --c-ruler-minor:#dbe0e8;
   --c-ruler-item:#8d95a4;
+  --c-card-glow:#dae4ed;     /* 온보딩 링 뒤 글로우와 같은 색 (S7 글로우 대체용) */
+  --c-comment-bg:#f8f8f8;    /* 댓글 카드 */
+  --c-plus-bg:#e5e5e5;          /* 내 컬렉션 + 버튼 바탕 */
+  --c-text-on-dark-sub:#d6dae0; /* 어두운 칩 위 보조 숫자 */
+  --c-card-mist:#d2dbe4;        /* 내 컬렉션 카드 바탕 */
   --c-dim:rgba(15,15,31,.3);
   --c-dim-back:rgba(15,15,31,.2);
   --c-check-off:rgba(15,15,31,.4);
@@ -45,6 +50,28 @@
   --c-glass-strong:rgba(255,255,255,.5);
   --c-select-pill:rgba(30,31,33,.06);
   --g-photo:linear-gradient(130deg,#e2e9ef 0%,#e3e5e8 100%);
+
+  /* ───── 역할 토큰: 화면에서는 이 이름만 씀 (값은 위 기본 토큰을 참조) ───── */
+  /* 텍스트 */
+  --text-title:var(--c-text-primary);          /* 헤드라인·헤더·섹션 제목·입력칸 라벨·입력값 */
+  --text-body:var(--c-text-secondary);         /* 카드 안 요약 문구 등 본문 */
+  --text-sub:var(--c-text-placeholder);        /* 섹션 보조 문구·카드 부가 설명·"선택" 라벨·칸 옆 보조 문구 */
+  --text-placeholder:var(--c-text-placeholder);/* 입력창 placeholder */
+  --text-disabled:var(--c-text-disabled);      /* 비활성 버튼 글자 */
+  --text-on-primary:var(--c-text-on-primary);  /* 메인 버튼 글자 */
+  /* 버튼 */
+  --btn-primary-bg:var(--c-ink);               /* 메인 버튼·선택된 칩·켜진 토글·켜진 지우개·선택 체크 원 */
+  --btn-secondary-bg:var(--c-btn-secondary);   /* 보조 버튼 */
+  --btn-disabled-bg:var(--c-disabled-filled);  /* 비활성 버튼 */
+  /* 배경·면 */
+  --bg-screen:var(--c-bg-screen);              /* 화면 기본 배경 */
+  --bg-card:var(--c-bg-base);                  /* 인식 카드·소장 기록 카드·입력창·안내 박스 */
+  --bg-segment:var(--c-segment-bg);            /* 세그먼트 바깥 틀 */
+  --bg-segment-selected:var(--c-surface);      /* 세그먼트 선택된 칸 */
+  --bg-dim:var(--c-dim);                       /* 바텀시트·모달 뒤 어두운 배경 */
+  /* 선 */
+  --line-default:var(--c-line);                /* 점선 추가 칸·새 컬렉션 칩 테두리·구분선 */
+  --line-subtle:var(--c-line-subtle);          /* 더 옅은 구분선 */
 
   /* 타이포 (Pretendard) */
   --font:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
@@ -123,3 +150,4 @@
 .t-4xs-b{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-bold)}
 .t-4xs-sb{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-semibold)}
 .t-4xs-m{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-medium)}
+.t-4xs-r{font-size:var(--fs-4xs);line-height:var(--lh-4xs);font-weight:var(--fw-regular)}
