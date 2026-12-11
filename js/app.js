@@ -432,12 +432,20 @@
     const pop = (img) => { img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); };
     /* 뒤집기 */
     const HINT_KEY = 's7-flipped';
-    let hintTimer = 0;
+    let hintTimer = 0, pillTimer = 0, pillOut = 0;
+    const pill = $('#d-hint');
+    const markSeen = () => { try { sessionStorage.setItem(HINT_KEY, '1'); } catch {} };
+    const hidePill = () => {
+      clearTimeout(pillTimer);
+      if (pill.hidden || pill.classList.contains('is-out')) return;
+      pill.classList.remove('is-in'); pill.classList.add('is-out');
+      pillOut = setTimeout(() => { pill.hidden = true; pill.classList.remove('is-out'); }, 300);
+    };
     const setFlip = (i, on) => {
       if (i < 0) return;
       cards[i].classList.toggle('is-flipped', on);
       flipped = on ? i : (flipped === i ? -1 : flipped);
-      if (on) { try { sessionStorage.setItem(HINT_KEY, '1'); } catch {} clearTimeout(hintTimer); inners[i].classList.remove('is-hint'); }
+      if (on) { markSeen(); clearTimeout(hintTimer); hidePill(); inners[i].classList.remove('is-hint'); }
       cards[i].style.zIndex = String(on ? 60 : 10 + i);
     };
     const toggleWish = (i) => {
@@ -452,13 +460,18 @@
     const showHint = () => {
       clearTimeout(hintTimer);
       let seen = false; try { seen = !!sessionStorage.getItem(HINT_KEY); } catch {}
-      if (seen || reduce.matches) return;
+      if (seen) return;
       hintTimer = setTimeout(() => {
-        const el = inners[Math.round(pos)];
         if (flipped >= 0) return;
+        clearTimeout(pillTimer); clearTimeout(pillOut);
+        pill.hidden = false; pill.classList.remove('is-out', 'is-in'); void pill.offsetWidth; pill.classList.add('is-in');
+        pillTimer = setTimeout(() => { markSeen(); hidePill(); }, 4000); // 4초 뒤 사라지고 이 세션에선 다시 안 보임
+        if (reduce.matches) return;
+        const el = inners[Math.round(pos)];
         el.classList.remove('is-hint'); void el.offsetWidth; el.classList.add('is-hint');
       }, 300);
     };
+    pill.addEventListener('click', () => setFlip(clampIdx(Math.round(pos)), true));
     inners.forEach((el) => el.addEventListener('animationend', () => el.classList.remove('is-hint')));
     const clampIdx = (i) => Math.max(0, Math.min(N - 1, i));
     const render = () => {

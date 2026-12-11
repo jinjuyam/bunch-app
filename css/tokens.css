@@ -54,6 +54,8 @@
   --c-check-off:rgba(15,15,31,.4);
   --c-photo-selected:rgba(18,18,18,.2);
   --c-glass:rgba(255,255,255,.6);
+  --c-hint-glass:rgba(254,254,254,.72);  /* S7 뒤집기 안내 pill (네비바 글래스) */
+  --c-hint-line:rgba(255,255,255,.75);
   --c-glass-strong:rgba(255,255,255,.5);
   --c-select-pill:rgba(30,31,33,.06);
   --g-photo:linear-gradient(130deg,#e2e9ef 0%,#e3e5e8 100%);
@@ -108,6 +110,7 @@
   --sh-sheet:0 -10px 30px rgba(18,23,38,.08);
   --sh-glass:0 8px 24px rgba(0,0,0,.08);
   --sh-glass-inset:inset 0 1px 0 rgba(255,255,255,.9);
+  --sh-hint:0 8px 28px rgba(18,23,38,.08),inset 0 0 0 .5px rgba(18,23,38,.06);
   --sh-pill:0 3px 7.5px rgba(0,0,0,.03);
 
   /* 기기 여백 (데스크톱 목업 기준 44/34, 폰에서는 아래에서 덮어씀) */
