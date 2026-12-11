@@ -623,6 +623,8 @@
     };
     toBack.addEventListener('click', () => flip(true));
     toFront.addEventListener('click', () => flip(false));
+    // 새로 들어올 때는 앞면부터 (뒤로가기로 돌아올 땐 그대로)
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-go="mycol"]')) card.classList.remove('is-flipped'); }, true);
   })();
 
   /* 내 컬렉션 보기: 눈금자(장식) — S7 과 같은 간격 */
@@ -706,6 +708,14 @@
     input.value = '';
     requestAnimationFrame(() => { cmList.scrollTop = cmList.scrollHeight; });
   });
+
+  /* ───── 모델 정보: 컬렉션 카드 ─────
+     카드(.col-hit, data-go="mycol")를 누르면 "내 컬렉션 보기"로 이동 (전역 클릭 처리)
+     TODO: 다른 사람 컬렉션 상세 화면 구현 후 교체 */
+  $$('#col-cards .col-like').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); // 하트는 이동하지 않음
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  }));
 
   /* ───── 모델 정보: 필터 칩 ───── */
   const filters = $$('#filters .chip-sm');

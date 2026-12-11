@@ -7,9 +7,9 @@
 <title>bunch</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=20261212c">
-<link rel="stylesheet" href="css/app.css?v=20261212c">
-<link rel="stylesheet" href="css/screens.css?v=20261212c">
+<link rel="stylesheet" href="css/tokens.css?v=20261212d">
+<link rel="stylesheet" href="css/app.css?v=20261212d">
+<link rel="stylesheet" href="css/screens.css?v=20261212d">
 </head>
 <body>
 <div class="device" id="device">
@@ -183,9 +183,19 @@
         </div>
         <!-- data-color: 카드 안 "같은 모델"(루믹스 FX77)의 색 → 색상 칩으로 거름 -->
         <div class="col-cards" id="col-cards">
-          <button class="col-card pressable" type="button" data-go="detail" data-color="blue" aria-label="Blue Lover 컬렉션 보기"><img src="assets/card-blue-lover.png?v=2" alt="Blue Lover · @soo · 수집품 5 · 좋아요 52" width="350" height="209"></button>
-          <button class="col-card pressable" type="button" data-dead="작고 오래된 것들" data-color="gold" aria-label="작고 오래된 것들"><img src="assets/card-old-small.png?v=2" alt="작고 오래된 것들 · @minoe · 수집품 7 · 좋아요 40" width="350" height="209"></button>
-          <button class="col-card pressable" type="button" data-go="detail" data-color="silver" aria-label="보석함 컬렉션 보기"><img src="assets/card-jewel-box.png" alt="보석함 · @pearl2 · 수집품 12 · 좋아요 40" width="350" height="209"></button>
+          <!-- 카드 → 내 컬렉션 보기 (임시) // TODO: 다른 사람 컬렉션 상세 화면 구현 후 교체 -->
+          <div class="col-card" data-color="blue">
+            <button class="col-hit pressable" type="button" data-go="mycol" aria-label="Blue Lover 컬렉션 보기"><img src="assets/card-blue-lover.png?v=2" alt="Blue Lover · @soo · 수집품 5 · 좋아요 52" width="350" height="209"></button>
+            <button class="col-like" type="button" aria-pressed="false" aria-label="Blue Lover 좋아요 52"></button>
+          </div>
+          <div class="col-card" data-color="gold">
+            <button class="col-hit pressable" type="button" data-go="mycol" aria-label="작고 오래된 것들 컬렉션 보기"><img src="assets/card-old-small.png?v=2" alt="작고 오래된 것들 · @minoe · 수집품 7 · 좋아요 40" width="350" height="209"></button>
+            <button class="col-like" type="button" aria-pressed="false" aria-label="작고 오래된 것들 좋아요 40"></button>
+          </div>
+          <div class="col-card" data-color="silver">
+            <button class="col-hit pressable" type="button" data-go="mycol" aria-label="보석함 컬렉션 보기"><img src="assets/card-jewel-box.png" alt="보석함 · @pearl2 · 수집품 12 · 좋아요 40" width="350" height="209"></button>
+            <button class="col-like" type="button" aria-pressed="false" aria-label="보석함 좋아요 40"></button>
+          </div>
         </div>
         <p class="col-empty t-xs-r" id="col-empty" role="status" hidden>이 색상의 컬렉션이 아직 없어요</p>
       </div>
@@ -226,7 +236,7 @@
       <div class="detail-canvas mc-canvas">
         <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
         <div class="mc-header">
-          <button class="mc-icon pressable" type="button" data-go="collection" aria-label="뒤로"><img src="assets/mycol/icon-chevron-left-24.svg" alt=""></button>
+          <button class="mc-icon pressable" type="button" data-back aria-label="뒤로"><img src="assets/mycol/icon-chevron-left-24.svg" alt=""></button>
           <div class="mc-header-r">
             <button class="mc-icon pressable" type="button" data-open="method" aria-label="수집품 추가"><img src="assets/mycol/icon-plus-24.svg" alt=""></button>
             <button class="mc-icon pressable" type="button" data-dead="더보기" aria-label="더보기"><img src="assets/mycol/icon-ellipsis-24.svg" alt=""></button>
@@ -417,6 +427,6 @@
   </div>
 
 </div>
-<script src="js/app.js?v=20261212c"></script>
+<script src="js/app.js?v=20261212d"></script>
 </body>
 </html>
