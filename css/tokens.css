@@ -42,6 +42,13 @@
   --c-plus-bg:#e5e5e5;          /* 내 컬렉션 + 버튼 바탕 */
   --c-text-on-dark-sub:#d6dae0; /* 어두운 칩 위 보조 숫자 */
   --c-card-mist:#d2dbe4;        /* 내 컬렉션 카드 바탕 */
+  --c-card-shadow:rgba(36,40,58,.06); /* S7 카드 그림자 #24283A0F */
+  --c-tag-text:#272727;          /* S7 카드 태그·기록 제목 */
+  --c-plate:rgba(253,253,253,.75);/* S7 카드 뒷면 판 #FDFDFDBF */
+  --c-plate-line:#d6dee0;        /* S7 카드 뒷면 구분선 */
+  --c-glass-btn:rgba(255,255,255,.8); /* S7 뒤집기 버튼 #FFFFFFCC */
+  --c-fx-shade:#d5e1e4;          /* S7 루믹스 사진 아래 그림자판 */
+  --c-ruler-fade:#fdfdfd;        /* S7 눈금자 양끝 흐림 */
   --c-dim:rgba(15,15,31,.3);
   --c-dim-back:rgba(15,15,31,.2);
   --c-check-off:rgba(15,15,31,.4);

@@ -394,3 +394,64 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
 .mc-wish-t{display:flex;align-items:center;gap:var(--sp-2)}
 .mc-wish-t img{width:16px;height:16px;transform:rotate(-90deg)}
 .mc-ruler{cursor:default}
+
+/* ═════ S7 피그마 갱신 (823:6862 앞면 · 833:4464 뒷면) — #s-detail 안에서만 ═════ */
+#s-detail .detail-close{right:14px} /* 유리 36px, 오른쪽 18px */
+#s-detail .close-glass{width:36px;height:36px}
+#s-detail .detail-actions{top:calc(var(--top-inset) + 133px)}
+#s-detail .d-stage{top:calc(var(--top-inset) + 214px);height:400px}
+#s-detail .item-info{top:calc(var(--top-inset) + 600px)}
+#s-detail .item-info .d{margin-top:0}
+.s7-glow{z-index:0;left:calc(50% - 29.71px);top:calc(var(--top-inset) + 412.92px);width:476.72px;height:417.579px;transform:translate(-50%,-50%)}
+.s7-glow .glow-inner{width:324.862px;height:407.702px;transform:rotate(75.32deg)}
+.s7-glow .glow-inner img{top:-24.53%;left:-30.78%;width:161.56%;height:149.06%}
+/* 탐내기 */
+#btn-covet img.pop,#d-track .dc-mark img.pop{animation:iconPop .2s var(--ease-out)}
+@keyframes iconPop{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* 카드: 바깥(.dc)은 자리·크기만, 안(.dc-inner)이 뒤집힘, 앞뒷면(.dc-face)이 그림 */
+#d-track .dc{border-radius:0;overflow:visible;background:none;perspective:1000px}
+#d-track .dc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
+#d-track .dc.is-flipped .dc-inner{transform:rotateY(180deg)}
+#d-track .dc-inner.is-hint{animation:s7Hint .8s ease-in-out}
+@keyframes s7Hint{0%{transform:rotateY(0)}50%{transform:rotateY(-20deg)}100%{transform:rotateY(0)}}
+#d-track .dc-face{position:absolute;inset:0;border-radius:var(--r-12);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:var(--shx,-5px) 4px 10px var(--c-card-shadow)}
+#d-track .dc-back{transform:rotateY(180deg)}
+#d-track .dc:not(.is-flipped) .dc-back,#d-track .dc.is-flipped .dc-front{pointer-events:none}
+#d-track .dc-img{width:var(--iw,200px);height:var(--ih,180px);transform:translate(calc(-50% + var(--idx,0px)),calc(-50% + var(--idy,0px) - 8px * var(--a,0)))}
+#d-track .dc-img.is-cover{object-fit:cover}
+#d-track .dc-shade{position:absolute;left:50%;top:50%;width:182px;height:103px;border-radius:var(--r-8);background:var(--c-fx-shade);filter:blur(2.4px);mix-blend-mode:multiply;transform:translate(-50%,calc(-50% - 1.5px - 8px * var(--a,0)));pointer-events:none}
+#d-track .dc-tag{color:var(--c-tag-text)}
+#d-track .dc-tag.is-glass{border:1px solid var(--c-glass);background:var(--c-glass-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#d-track .dc-mark{border:0;padding:0;background:var(--c-glass-strong);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer}
+#d-track .dc-mark img{width:16px;height:16px}
+/* 뒷면: 같은 바탕 + 판(위·좌·우 16) */
+#d-track .dc-plate{position:absolute;left:16px;right:16px;top:16px;bottom:40px;border-radius:var(--r-8);background:var(--c-plate);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#d-track .dc-rec-t{position:absolute;left:16px;top:12px;font-size:var(--fs-3xs);line-height:16px;font-weight:var(--fw-bold);color:var(--c-tag-text)}
+#d-track .dc-flipbtn{position:absolute;left:166px;top:-2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:none;cursor:pointer} /* 터치 44, 보이는 원 24 */
+#d-track .dc-flipbtn::before{content:"";position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:var(--r-20);background:var(--c-glass-btn)}
+#d-track .dc-flipbtn img{position:relative;width:14px;height:14px}
+#d-track .dc-thumbs{position:absolute;left:16px;top:38px;display:flex;gap:var(--sp-8)}
+#d-track .dc-thumb{position:relative;width:36px;height:36px;border-radius:4px;overflow:hidden;background:var(--c-surface)}
+#d-track .dc-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+#d-track .dc-thumb .more{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg-dim);color:var(--text-on-primary);font-size:var(--fs-3xs);font-weight:var(--fw-semibold)}
+#d-track .dc-rows{position:absolute;left:16px;right:16px;top:85px;display:flex;flex-direction:column;gap:var(--sp-8)}
+#d-track .dc-row{display:flex;align-items:center;justify-content:space-between;padding-bottom:var(--sp-8);border-bottom:1px solid var(--c-plate-line);font-size:var(--fs-2xs);line-height:var(--lh-2xs);color:var(--text-body);white-space:nowrap}
+#d-track .dc-row b{font-weight:var(--fw-semibold);letter-spacing:-.13px}
+#d-track .dc-love{display:flex;gap:var(--sp-4)}
+#d-track .dc-love img{width:17.378px;height:16px}
+#d-track .dc-memo{padding-top:var(--sp-2);font-size:var(--fs-2xs);line-height:1.4;color:var(--c-text-tertiary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
+/* 눈금자 (S7) */
+#s-detail .ruler-track i{bottom:-3px}
+#s-detail .ruler-track i.item{width:2px;height:24px;margin-left:-1px}
+#s-detail .ruler .cur{left:calc(50% - .5px);top:24px;width:3px;height:44px;transform:translateX(-50%);background:var(--text-title)}
+#s-detail .r-fade{position:absolute;top:-8px;width:76px;height:76px;pointer-events:none}
+#s-detail .r-fade-l{left:-56.13px;background:linear-gradient(to right,var(--c-ruler-fade),transparent)}
+#s-detail .r-fade-r{right:-52.88px;background:linear-gradient(to left,var(--c-ruler-fade),transparent)}
+@media (prefers-reduced-motion:reduce){
+  #d-track .dc-inner,#d-track .dc.is-flipped .dc-inner{transition:none;transform:none;animation:none}
+  #d-track .dc-face{transition:opacity .2s var(--ease-out)}
+  #d-track .dc-back{transform:none;opacity:0}
+  #d-track .dc.is-flipped .dc-front{opacity:0}
+  #d-track .dc.is-flipped .dc-back{opacity:1}
+}

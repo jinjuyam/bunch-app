@@ -192,26 +192,26 @@
     <!-- ═════ S7 공개 컬렉션 상세 (Blue Lover) ═════ -->
     <section class="screen" id="s-detail" aria-label="Blue Lover 컬렉션">
       <div class="detail-canvas">
-        <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
+        <!-- 카드 뒤 글로우: 피그마 Vector 1(833:5426) 그대로 -->
+        <div class="glow s7-glow" aria-hidden="true"><div class="glow-inner"><img src="assets/s7/bg-glow.svg" alt=""></div></div>
         <button class="detail-close pressable" type="button" data-back aria-label="닫기"><span class="glass close-glass"><img src="assets/icon-x-16b.svg" alt=""></span></button>
         <div class="detail-info">
           <h1 class="t t-2xl-b">Blue Lover</h1>
-          <p class="d t-2xs-r">온통 파란색으로 채운 컬렉션</p>
-          <div class="detail-author t-3xs-r"><img src="assets/avatar-soo.svg" alt="">@soo · 수집품 5</div>
+          <p class="d t-xs-r">온통 파란색으로 채운 컬렉션</p>
+          <div class="detail-author t-2xs-r"><img src="assets/s7/avatar-soo.png" alt="">@soo · 수집품 5</div>
         </div>
         <div class="detail-actions">
-          <button class="act-btn t-2xs-m pressable" type="button" data-dead="탐내기"><img src="assets/icon-heart-16.svg" alt="">탐내기 52</button>
+          <button class="act-btn t-2xs-m pressable" type="button" id="btn-covet" aria-pressed="false"><img src="assets/s7/icon-heart.svg" alt="" id="covet-ic"><span id="covet-t">탐내기 52</span></button>
           <button class="act-btn t-2xs-m pressable" type="button" data-open="comments"><img src="assets/icon-chat-16.svg" alt=""><span id="cm-btn-label">댓글 3</span></button>
         </div>
         <!-- 카드 캐러셀: 카드는 JS가 D_ITEMS로 만듦 -->
         <div class="d-stage" id="d-stage" aria-roledescription="carousel" aria-label="수집품"><div class="d-track" id="d-track"></div></div>
         <div class="item-info" id="item-info" aria-live="polite">
           <h2 class="t-md-b" id="ii-name">파나소닉 루믹스 FX77</h2>
-          <p class="d t-2xs-r" id="ii-meta">2011 · 카메라 · 상태 양호</p>
-          <div class="wish t-3xs-r" id="ii-wish"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span id="ii-wish-t">3명이 위시에 담았어요</span></div>
-          <button class="rec-chip t-xs-m pressable" type="button" data-dead="soo의 기록 보기" id="ii-rec">soo의 기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
+          <p class="d t-xs-r" id="ii-meta">2011 · 카메라 · 상태 최상</p>
+          <div class="wish t-2xs-r" id="ii-wish"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span id="ii-wish-t">3명이 위시에 담았어요</span></div>
         </div>
-        <div class="ruler" id="ruler" aria-hidden="true"><div class="ruler-track" id="ruler-track"></div><span class="cur"></span><span class="val"><b class="num"><span id="ruler-num">03</span></b> / <span id="ruler-total">05</span></span></div>
+        <div class="ruler" id="ruler" aria-hidden="true"><div class="ruler-track" id="ruler-track"></div><span class="r-fade r-fade-l"></span><span class="r-fade r-fade-r"></span><span class="cur"></span><span class="val"><b class="num"><span id="ruler-num">03</span></b> / <span id="ruler-total">05</span></span></div>
       </div>
     </section>
 

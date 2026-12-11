@@ -347,19 +347,24 @@
      위치 pos(카드 번호, 소수 가능) 하나로 카드와 눈금자를 함께 그림 → 둘은 항상 같은 곳을 가리킴 */
   const detailCarousel = (() => {
     const D_ITEMS = [
-      { tag: '카메라', since: '2012', name: '소니 사이버샷 WX100', meta: '2012 · 카메라 · 상태 좋음', wish: 2, bg: '#abbfd2', g: [6, 7] },
-      { tag: '오디오', since: '2003', name: '소니 워크맨 CD 플레이어', meta: '2003 · 오디오 · 상태 양호', wish: 5, bg: '#7991bc', g: [2, '3b'] },
-      { tag: '같은 모델', since: '2011', name: '파나소닉 루믹스 FX77', meta: '2011 · 카메라 · 상태 양호', wish: 3, bg: '#d2dbe4', g: [4, 5] },
-      { tag: 'LP', since: '2024', name: '블루 클리어 LP', meta: '2024 · LP · 상태 최상', wish: 7, bg: '#edf2f6', g: [6, 7] },
-      { tag: '캠코더', since: '2019', name: '소니 핸디캠 DCR', meta: '2006 · 캠코더 · 상태 보통', wish: 1, bg: '#9cb7d0', g: [4, 5] },
+      { tag: '카메라', since: '2012', name: '소니 사이버샷 WX100', meta: '2012 · 카메라 · 상태 좋음', wish: 2, bg: '#abbfd2', g: ['glow-6', 'glow-7'],
+        rec: { date: '2023.03.18', love: 3, memo: '주머니에 쏙 들어가서 산책할 때마다 챙겨요.' } },
+      { tag: '오디오', since: '2003', name: '소니 워크맨 CD 플레이어', meta: '2003 · 오디오 · 상태 양호', wish: 5, bg: '#7991bc', g: ['g-audio-1', 'g-audio-2'], img: { w: 186, h: 134, y: 2.03 },
+        rec: { date: '2019.07.02', love: 5, memo: '중학생 때 쓰던 것과 같은 모델이라 보자마자 데려왔어요.' } },
+      { tag: '같은 모델', since: '2011', name: '파나소닉 루믹스 FX77', meta: '2011 · 카메라 · 상태 최상', wish: 3, bg: '#d2dbe4', g: ['g-fx-1', 'g-fx-2'], img: { w: 220, h: 165, y: -0.5 }, shade: true,
+        rec: { date: '2026.12.12', love: 4, memo: '여행 갈 때마다 챙기는 디카예요. 이 하늘색은 진짜 귀해서 보자마자 데려왔어요.', photos: ['assets/s7/thumb-fx77.png', 'assets/s7/thumb-fx77.png'] } },
+      { tag: 'LP', since: '2010', name: '블루 클리어 LP', meta: '2010 · LP · 상태 최상', wish: 7, bg: '#edf2f6', g: ['g-lp-1', 'g-lp-2'], img: { w: 157, h: 157, x: 0.5, y: 0.5 },
+        rec: { date: '2024.05.11', love: 4, memo: '파란 판이 빛을 받으면 정말 예뻐요.' } },
+      { tag: '캠코더', since: '2019', name: '소니 핸디캠 DCR', meta: '2006 · 캠코더 · 상태 보통', wish: 1, bg: '#9cb7d0', g: ['glow-4', 'glow-5'],
+        rec: { date: '2021.10.30', love: 2, memo: '가족 여행 영상을 이걸로 다시 찍어 보고 있어요.' } },
     ];
     const N = D_ITEMS.length, START = 2;       // 처음엔 "같은 모델"(3번째)
     /* 카드 배치: 가운데 216×288, 양옆 204×272(10px 아래), 서로 8px 간격 — 겹치지 않음 */
-    const C_W = 240, C_H = 318, S_W = 240, S_H = 300, GAP = 8, DROP = 47; // 시안 823:6862: 옆 카드 중심이 가운데보다 38px 아래
-    const STEP = 239.5;                          // 가운데 ↔ 옆 카드 중심 거리(시안) = 카드 드래그 1장
+    const C_W = 240, C_H = 318, S_W = 240, S_H = 300, GAP = 8, DROP = 48.1; // 시안 823:6862: 옆 카드 중심이 가운데보다 39px 아래
+    const STEP = 238.5;                          // 가운데 ↔ 옆 카드 중심 거리(시안) = 카드 드래그 1장
     const FAR = S_W + GAP;                       // 옆 ↔ 그다음 카드 중심 거리(화면 밖)
     const TOP0 = 0;                              // 가운데 카드 위쪽 = 트랙 위쪽
-    const TICK = 31;                             // 눈금 간격(px)
+    const TICK = 64.5;                           // 카드 한 장 = 굵은 눈금 간격(시안)
     const SIDE_TILT = 16.78, SIDE_OPACITY = 1;  // 시안: 옆 카드 ±16.78°, 투명도 없음
     const pad = (n) => String(n).padStart(2, '0');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -367,24 +372,46 @@
     const numEl = $('#ruler-num'), info = $('#item-info');
     $('#ruler-total').textContent = pad(N);
 
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const cards = D_ITEMS.map((it, i) => {
       const el = document.createElement('div');
       el.className = 'dc';
-      el.style.background = it.bg;
       el.setAttribute('role', 'group');
       el.setAttribute('aria-label', `No.${pad(i + 1)} ${it.name}`);
-      el.innerHTML = `<div class="dc-g1"><img src="assets/s7/glow-${it.g[0]}.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-${it.g[1]}.svg" alt=""></div>
-        <img class="dc-img" src="assets/s7/item-${i + 1}.png" alt="" draggable="false">
-        <span class="dc-tag t-3xs-m">${it.tag}</span><span class="dc-mark" aria-hidden="true"><img src="assets/icon-bookmark-16.svg" alt="" width="16" height="16"></span>
-        <span class="dc-no t-4xs-r">No.${pad(i + 1)}</span><span class="dc-since t-4xs-r">Since.${it.since}</span>`;
+      const bgHtml = `<div class="dc-g1"><img src="assets/s7/${it.g[0]}.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/${it.g[1]}.svg" alt=""></div>`;
+      const foot = `<span class="dc-no t-4xs-r">No.${pad(i + 1)}</span><span class="dc-since t-4xs-r">Since.${it.since}</span>`;
+      const im = it.img;
+      const imgStyle = im ? ` style="--iw:${im.w}px;--ih:${im.h}px;--idx:${im.x || 0}px;--idy:${im.y || 0}px"` : '';
+      const r = it.rec, photos = r.photos || [`assets/s7/item-${i + 1}.png`];
+      const thumbs = photos.slice(0, 3).map((p, k) => `<span class="dc-thumb"><img src="${p}" alt="">${k === 2 && photos.length > 3 ? `<span class="more">+${photos.length - 2}</span>` : ''}</span>`).join('');
+      const state = (it.meta.match(/상태\s*(\S+)/) || [])[1] || '';
+      const love = [1, 2, 3, 4, 5].map((n) => `<img src="assets/s7/${n <= r.love ? `love-${n === 5 ? 4 : n}` : 'love-off'}.svg" alt="">`).join('');
+      el.innerHTML = `<div class="dc-inner">
+        <div class="dc-face dc-front" style="background:${it.bg}">${bgHtml}${it.shade ? '<span class="dc-shade"></span>' : ''}
+          <img class="dc-img${im ? ' is-cover' : ''}"${imgStyle} src="assets/s7/item-${i + 1}.png" alt="" draggable="false">
+          <span class="dc-tag t-3xs-m${it.tag === '같은 모델' ? '' : ' is-glass'}">${it.tag}</span>
+          <button class="dc-mark" type="button" aria-pressed="false" aria-label="위시에 담기"><img src="assets/s7/icon-bookmark.svg" alt=""></button>${foot}</div>
+        <div class="dc-face dc-back" style="background:${it.bg}">${bgHtml}
+          <div class="dc-plate"><span class="dc-rec-t">soo의 기록</span>
+            <button class="dc-flipbtn" type="button" aria-label="앞면 보기"><img src="assets/s7/icon-refresh.svg" alt=""></button>
+            <div class="dc-thumbs">${thumbs}</div>
+            <div class="dc-rows">
+              <div class="dc-row"><span>구매일</span><b>${esc(r.date)}</b></div>
+              <div class="dc-row"><span>상태</span><b>${esc(state)}</b></div>
+              <div class="dc-row"><span>애정도</span><span class="dc-love" role="img" aria-label="애정도 ${r.love}/5">${love}</span></div>
+              <p class="dc-memo">${esc(r.memo)}</p>
+            </div>
+          </div>${foot}</div>
+      </div>`;
       track.appendChild(el);
       return el;
     });
+    const inners = cards.map((c) => c.querySelector('.dc-inner'));
 
     /* 눈금자: 카드마다 굵은 눈금 하나 + 가는 눈금 */
-    const MINOR = 4.13, HEIGHTS = [4, 6, 8, 10, 5];
+    const MINOR = 5.04, HEIGHTS = [5, 7, 10, 12, 6];  // 시안 가는 눈금(아래 3px 은 틀 밖으로 잘림)
     for (let x = -260, k = 0; x <= (N - 1) * TICK + 260; x += MINOR, k++) {
-      if (D_ITEMS.some((_, i) => Math.abs(x - i * TICK) < 3)) continue; // 굵은 눈금 자리는 비움
+      if (D_ITEMS.some((_, i) => Math.abs(x - i * TICK) < 2)) continue; // 굵은 눈금 자리는 비움
       const t = document.createElement('i');
       t.style.left = `${x.toFixed(2)}px`;
       t.style.height = `${HEIGHTS[k % HEIGHTS.length]}px`;
@@ -397,7 +424,44 @@
       rTrack.appendChild(t);
     }
 
-    let pos = START, shown = -1, anim = 0;
+    let pos = START, shown = -1, anim = 0, flipped = -1;
+    const wished = new Set();
+    const setWishText = (idx) => {
+      const n = D_ITEMS[idx].wish + (wished.has(idx) ? 1 : 0);
+      $('#ii-wish-t').textContent = `${n}명이 위시에 담았어요`;
+      $$('#ii-wish .avatars img').forEach((im, j) => { im.hidden = j >= n; });
+    };
+    const pop = (img) => { img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); };
+    /* 뒤집기 */
+    const HINT_KEY = 's7-flipped';
+    let hintTimer = 0;
+    const setFlip = (i, on) => {
+      if (i < 0) return;
+      cards[i].classList.toggle('is-flipped', on);
+      flipped = on ? i : (flipped === i ? -1 : flipped);
+      if (on) { try { sessionStorage.setItem(HINT_KEY, '1'); } catch {} clearTimeout(hintTimer); inners[i].classList.remove('is-hint'); }
+      cards[i].style.zIndex = String(on ? 60 : 10 + i);
+    };
+    const toggleWish = (i) => {
+      const on = !wished.has(i);
+      if (on) wished.add(i); else wished.delete(i);
+      const b = cards[i].querySelector('.dc-mark'), img = b.querySelector('img');
+      img.src = `assets/s7/icon-bookmark${on ? '-on' : ''}.svg`;
+      b.setAttribute('aria-pressed', String(on));
+      pop(img);
+      if (i === shown) setWishText(i);
+    };
+    const showHint = () => {
+      clearTimeout(hintTimer);
+      let seen = false; try { seen = !!sessionStorage.getItem(HINT_KEY); } catch {}
+      if (seen || reduce.matches) return;
+      hintTimer = setTimeout(() => {
+        const el = inners[Math.round(pos)];
+        if (flipped >= 0) return;
+        el.classList.remove('is-hint'); void el.offsetWidth; el.classList.add('is-hint');
+      }, 300);
+    };
+    inners.forEach((el) => el.addEventListener('animationend', () => el.classList.remove('is-hint')));
     const clampIdx = (i) => Math.max(0, Math.min(N - 1, i));
     const render = () => {
       const flat = reduce.matches;
@@ -408,10 +472,12 @@
         const cx = Math.sign(d) * (ad <= 1 ? STEP * ad : STEP + FAR * (ad - 1)); // 8px 간격 유지
         const r = flat ? 0 : Math.sign(d) * SIDE_TILT * a;     // 카드 중심 기준 회전(시안)
         el.style.width = `${w}px`; el.style.height = `${h}px`;
+        el.style.setProperty('--a', a.toFixed(3));
+        el.style.setProperty('--shx', `${(-5 + 6 * a).toFixed(2)}px`); // 그림자: 가운데 -5 4 10, 옆 1 4 10
         el.style.transformOrigin = 'center center';
         el.style.transform = `translate(${cx - w / 2}px, ${TOP0 + DROP * a}px) rotate(${r}deg)`;
         el.style.opacity = String(1 - (1 - SIDE_OPACITY) * a);
-        el.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+        el.style.zIndex = String(i === flipped ? 60 : 10 + i); // 시안 겹침: 왼쪽 < 가운데 < 오른쪽, 뒤집힌 카드는 맨 위
       });
       rTrack.style.transform = `translateX(${-pos * TICK}px)`;
       const idx = clampIdx(Math.round(pos));
@@ -421,8 +487,8 @@
       const it = D_ITEMS[idx];
       $('#ii-name').textContent = it.name;
       $('#ii-meta').textContent = it.meta;
-      $('#ii-wish-t').textContent = `${it.wish}명이 위시에 담았어요`;
-      $$('#ii-wish .avatars img').forEach((im, j) => { im.hidden = j >= it.wish; });
+      setWishText(idx);
+      if (flipped >= 0 && flipped !== idx) setFlip(flipped, false); // 넘기면 원래 카드는 앞면으로
       numEl.textContent = pad(idx + 1);
       if (prev >= 0) {
         info.classList.remove('is-swap'); void info.offsetWidth; info.classList.add('is-swap');
@@ -474,11 +540,11 @@
 
     /* 드래그: 카드(240px = 1장) · 눈금자(31px = 1장, 반대로 문지르면 같은 방향) */
     const bindDrag = (el, unit, onTap) => {
-      let id = null, startX = 0, startPos = 0, moved = false, samples = [];
+      let id = null, startX = 0, startY = 0, startPos = 0, moved = false, samples = [];
       el.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
         stop();
-        id = e.pointerId; startX = e.clientX; startPos = pos; moved = false;
+        id = e.pointerId; startX = e.clientX; startY = e.clientY; startPos = pos; moved = false;
         samples = [{ x: e.clientX, t: e.timeStamp }];
       });
       el.addEventListener('pointermove', (e) => {
@@ -494,7 +560,10 @@
       const end = (e, cancelled) => {
         if (e.pointerId !== id) return;
         id = null; el.classList.remove('is-dragging');
-        if (!moved) { if (!cancelled && onTap) onTap(e); else snapTo(Math.round(pos)); return; }
+        if (!moved) { // 누른 곳에서 8px 안에서 뗐을 때만 탭
+          if (!cancelled && onTap && Math.hypot(e.clientX - startX, e.clientY - startY) <= 8) onTap(e); else snapTo(Math.round(pos));
+          return;
+        }
         const a = samples[0], b = samples[samples.length - 1];
         const vpx = b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;   // px/ms
         const vIdx = (-vpx / unit) * 1000;                          // 장/초
@@ -506,14 +575,25 @@
       el.addEventListener('pointerup', (e) => end(e, false));
       el.addEventListener('pointercancel', (e) => end(e, true));
     };
-    bindDrag(stage, STEP, (e) => {      // 양옆 카드를 탭하면 가운데로
+    bindDrag(stage, STEP, (e) => {      // 양옆 카드: 가운데로 이동만 · 가운데 카드: 뒤집기
+      if (e.target.closest('button')) return; // 북마크·뒤집기 버튼은 click 에서 처리
       const c = e.target.closest('.dc');
       const i = c ? cards.indexOf(c) : -1;
-      if (i >= 0 && i !== Math.round(pos)) snapTo(i); else snapTo(Math.round(pos));
+      const cur = Math.round(pos);
+      if (i >= 0 && i !== cur) return snapTo(i);
+      snapTo(cur);
+      if (i === cur) setFlip(i, flipped !== i);
+    });
+    track.addEventListener('click', (e) => {
+      const b = e.target.closest('.dc-mark,.dc-flipbtn');
+      if (!b) return;
+      const i = cards.indexOf(b.closest('.dc'));
+      if (i !== Math.round(pos)) return snapTo(i);   // 옆 카드는 이동만
+      if (b.classList.contains('dc-mark')) toggleWish(i); else setFlip(i, false);
     });
     bindDrag(rulerEl, TICK, () => snapTo(Math.round(pos)));
 
-    const reset = () => { stop(); pos = START; shown = -1; info.classList.remove('is-swap'); numEl.className = ''; render(); };
+    const reset = () => { stop(); if (flipped >= 0) setFlip(flipped, false); pos = START; shown = -1; info.classList.remove('is-swap'); numEl.className = ''; render(); showHint(); };
     reset();
     return { reset, snapTo, get pos() { return pos; } };
   })();
@@ -558,6 +638,18 @@
     };
     new ResizeObserver(fit).observe(vis);
     fit();
+  })();
+
+  /* ───── S7 탐내기: 하트 채움 + 숫자 +1, 다시 누르면 원래대로 ───── */
+  (() => {
+    const b = $('#btn-covet'), ic = $('#covet-ic'), t = $('#covet-t'), BASE = 52;
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      ic.src = `assets/s7/icon-heart${on ? '-on' : ''}.svg`;
+      t.textContent = `탐내기 ${BASE + (on ? 1 : 0)}`;
+      ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop');
+    });
   })();
 
   /* ───── S7 댓글 시트 ───── */
