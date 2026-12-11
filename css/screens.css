@@ -205,7 +205,7 @@
 .memo{display:block;width:100%;min-height:80px;padding:var(--sp-16);border-radius:var(--r-12);background:var(--bg-card);text-align:left;font-size:var(--fs-xs);line-height:var(--lh-sm);color:var(--text-title)}
 
 /* ═════════ S6 모델 정보 ═════════ */
-.model-scroll{padding:var(--sp-8) var(--gutter) calc(var(--bottom-inset) + 120px)}
+.model-scroll{padding:var(--sp-8) var(--gutter) calc(max(var(--sp-16),calc(var(--bottom-inset) - 12px)) + 64px + 16px)} /* 네비(아래 여백 + 높이 64) + 16 */
 .model-info{display:flex;align-items:center;gap:var(--sp-16)}
 .model-photo{flex:none;width:102px;height:102px;border-radius:var(--r-12);background:var(--c-surface-elevated);display:flex;align-items:center;justify-content:center}
 .model-photo img{width:82px;height:47.101px;object-fit:cover}
@@ -455,3 +455,7 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
   #d-track .dc.is-flipped .dc-front{opacity:0}
   #d-track .dc.is-flipped .dc-back{opacity:1}
 }
+
+/* S6 하단 네비: 컬렉션·마이는 누를 수 없음 (모양은 그대로) */
+#s-model .tab.is-inert{cursor:default}
+#col-cards .col-card[hidden]{display:none}

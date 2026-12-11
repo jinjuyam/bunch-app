@@ -14,15 +14,18 @@
   $$('[data-tabnav]').forEach((nav) => {
     const cur = nav.dataset.tabnav;
     const idx = TABS.findIndex((t) => t.key === cur);
+    const inModel = !!nav.closest('#s-model'); // S6: 다른 탭은 이동 없음, + 는 등록 시트
     nav.innerHTML = `
       <div class="glass tabbar">
         <span class="pill" style="transform:translateX(${idx * 100}%)"></span>
         ${TABS.map((t) => `
-          <button class="tab t-4xs-m${t.key === cur ? ' is-on' : ''}" type="button" data-tab="${t.key}" ${t.key === cur ? 'aria-current="page"' : ''}>
+          ${inModel && t.key !== cur
+            ? `<div class="tab is-inert t-4xs-m"><img class="on" src="assets/${t.on}" alt=""><img class="off" src="assets/${t.off}" alt="">${t.label}</div>`
+            : `<button class="tab t-4xs-m${t.key === cur ? ' is-on' : ''}" type="button" data-tab="${t.key}" ${t.key === cur ? 'aria-current="page"' : ''}>
             <img class="on" src="assets/${t.on}" alt=""><img class="off" src="assets/${t.off}" alt="">${t.label}
-          </button>`).join('')}
+          </button>`}`).join('')}
       </div>
-      <button class="glass tab-plus pressable" type="button" data-dead="+" aria-label="수집품 추가"><img src="assets/nav-plus.svg" alt=""></button>`;
+      <button class="glass tab-plus pressable" type="button" ${inModel ? 'data-open="method"' : 'data-dead="+"'} aria-label="수집품 추가"><img src="assets/nav-plus.svg" alt=""></button>`;
   });
 
   $$('[data-tiles]').forEach((list) => {
@@ -690,7 +693,12 @@
 
   /* ───── 모델 정보: 필터 칩 ───── */
   const filters = $$('#filters .chip-sm');
-  filters.forEach((c) => c.addEventListener('click', () => filters.forEach((x) => x.classList.toggle('is-on', x === c))));
+  const colCards = $$('#col-cards .col-card');
+  filters.forEach((c) => c.addEventListener('click', () => {
+    filters.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
+    const f = c.dataset.filter;
+    colCards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.color !== f; });
+  }));
 
   /* ───── 탭 이동 (알약이 미끄러짐) ───── */
   const TAB_SCREEN = { collection: 'collection', discover: 'discover' };
