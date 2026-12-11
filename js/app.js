@@ -431,10 +431,9 @@
     };
     const pop = (img) => { img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); };
     /* 뒤집기 */
-    const HINT_KEY = 's7-flipped';
+    /* 안내 pill·들춰 보이기: S7에 들어올 때마다 보여 줌 (뒤집거나 4초 뒤 사라짐) */
     let hintTimer = 0, pillTimer = 0, pillOut = 0;
     const pill = $('#d-hint');
-    const markSeen = () => { try { sessionStorage.setItem(HINT_KEY, '1'); } catch {} };
     const hidePill = () => {
       clearTimeout(pillTimer);
       if (pill.hidden || pill.classList.contains('is-out')) return;
@@ -445,7 +444,7 @@
       if (i < 0) return;
       cards[i].classList.toggle('is-flipped', on);
       flipped = on ? i : (flipped === i ? -1 : flipped);
-      if (on) { markSeen(); clearTimeout(hintTimer); hidePill(); inners[i].classList.remove('is-hint'); }
+      if (on) { clearTimeout(hintTimer); hidePill(); inners[i].classList.remove('is-hint'); }
       cards[i].style.zIndex = String(on ? 60 : 10 + i);
     };
     const toggleWish = (i) => {
@@ -459,13 +458,11 @@
     };
     const showHint = () => {
       clearTimeout(hintTimer);
-      let seen = false; try { seen = !!sessionStorage.getItem(HINT_KEY); } catch {}
-      if (seen) return;
       hintTimer = setTimeout(() => {
         if (flipped >= 0) return;
         clearTimeout(pillTimer); clearTimeout(pillOut);
         pill.hidden = false; pill.classList.remove('is-out', 'is-in'); void pill.offsetWidth; pill.classList.add('is-in');
-        pillTimer = setTimeout(() => { markSeen(); hidePill(); }, 4000); // 4초 뒤 사라지고 이 세션에선 다시 안 보임
+        pillTimer = setTimeout(hidePill, 4000); // 4초 뒤 사라짐
         if (reduce.matches) return;
         const el = inners[Math.round(pos)];
         el.classList.remove('is-hint'); void el.offsetWidth; el.classList.add('is-hint');
