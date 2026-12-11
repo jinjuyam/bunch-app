@@ -459,3 +459,5 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
 /* S6 하단 네비: 컬렉션·마이는 누를 수 없음 (모양은 그대로) */
 #s-model .tab.is-inert{cursor:default}
 #col-cards .col-card[hidden]{display:none}
+.col-empty{padding:var(--sp-36) 0;text-align:center;color:var(--text-sub)}
+.col-empty[hidden]{display:none}

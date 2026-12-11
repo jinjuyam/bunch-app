@@ -698,6 +698,7 @@
     filters.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
     const f = c.dataset.filter;
     colCards.forEach((card) => { card.hidden = f !== 'all' && card.dataset.color !== f; });
+    $('#col-empty').hidden = colCards.some((card) => !card.hidden);
   }));
 
   /* ───── 탭 이동 (알약이 미끄러짐) ───── */
