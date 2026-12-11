@@ -260,12 +260,7 @@
   /* 새 컬렉션 시트 */
   const ncVal = $('#nc-field .val');
   $('#nc-field').addEventListener('click', () => typeInto(ncVal, 'Y2K Digicams'));
-  const themes = $('#themes');
-  themes.addEventListener('click', (e) => {
-    const t = e.target.closest('.theme');
-    if (!t) return;
-    $$('.theme', themes).forEach((x) => { x.classList.toggle('is-selected', x === t); x.setAttribute('aria-checked', String(x === t)); });
-  });
+  /* 테마는 "카드"로 고정 — 진열장은 눌러도 바뀌지 않음 */
   $('#btn-make').addEventListener('click', () => {
     closeOverlay('newcol');
     const chip = $('#chip-y2k');

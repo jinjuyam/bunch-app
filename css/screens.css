@@ -461,3 +461,4 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
 #col-cards .col-card[hidden]{display:none}
 .col-empty{padding:var(--sp-36) 0;text-align:center;color:var(--text-sub)}
 .col-empty[hidden]{display:none}
+#themes .theme.is-locked{cursor:default}
