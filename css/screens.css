@@ -472,3 +472,32 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
 @keyframes dHintIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes dHintOut{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){#s-detail .d-hint.is-in{animation:dHintOut .3s ease reverse both}}
+/* 내 컬렉션 보기 카드: 누르면 뒷면 "내 기록"(피그마 840:6919) — 뒤집기·뒷면은 S7 과 같은 방식 */
+#s-mycol .mc-card{background:none;overflow:visible;perspective:1000px}
+#s-mycol .dc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
+#s-mycol .mc-card.is-flipped .dc-inner{transform:rotateY(180deg)}
+#s-mycol .dc-face{position:absolute;inset:0;border-radius:var(--r-16);overflow:hidden;background:var(--c-card-mist);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#s-mycol .dc-back{transform:rotateY(180deg)}
+#s-mycol .mc-card:not(.is-flipped) .dc-back,#s-mycol .mc-card.is-flipped .dc-front{pointer-events:none}
+#s-mycol .mc-flip-hit{position:absolute;inset:0;cursor:pointer}
+#s-mycol .dc-plate{position:absolute;left:16px;right:16px;top:16px;bottom:40px;border-radius:var(--r-8);background:var(--c-plate);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#s-mycol .dc-rec-t{position:absolute;left:16px;top:12px;font-size:var(--fs-3xs);line-height:16px;font-weight:var(--fw-bold);color:var(--c-tag-text)}
+#s-mycol .dc-flipbtn{position:absolute;left:166px;top:-2px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:none;cursor:pointer} /* 터치 44, 보이는 원 24 */
+#s-mycol .dc-flipbtn::before{content:"";position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:var(--r-20);background:var(--c-glass-btn)}
+#s-mycol .dc-flipbtn img{position:relative;width:14px;height:14px}
+#s-mycol .dc-thumbs{position:absolute;left:16px;top:38px;display:flex;gap:var(--sp-8)}
+#s-mycol .dc-thumb{position:relative;width:36px;height:36px;border-radius:4px;overflow:hidden;background:var(--c-surface)}
+#s-mycol .dc-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+#s-mycol .dc-rows{position:absolute;left:16px;right:16px;top:85px;display:flex;flex-direction:column;gap:var(--sp-8)}
+#s-mycol .dc-row{display:flex;align-items:center;justify-content:space-between;padding-bottom:var(--sp-8);border-bottom:1px solid var(--c-plate-line);font-size:var(--fs-2xs);line-height:var(--lh-2xs);color:var(--text-body);white-space:nowrap}
+#s-mycol .dc-row b{font-weight:var(--fw-semibold);letter-spacing:-.13px}
+#s-mycol .dc-love{display:flex;gap:var(--sp-4)}
+#s-mycol .dc-love img{width:17.378px;height:16px}
+#s-mycol .dc-memo{padding-top:var(--sp-2);font-size:var(--fs-2xs);line-height:1.4;color:var(--c-text-tertiary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
+@media (prefers-reduced-motion:reduce){
+  #s-mycol .dc-inner,#s-mycol .mc-card.is-flipped .dc-inner{transition:none;transform:none}
+  #s-mycol .dc-face{transition:opacity .2s var(--ease-out)}
+  #s-mycol .dc-back{transform:none;opacity:0}
+  #s-mycol .mc-card.is-flipped .dc-front{opacity:0}
+  #s-mycol .mc-card.is-flipped .dc-back{opacity:1}
+}

@@ -7,9 +7,9 @@
 <title>bunch</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=20261212b">
-<link rel="stylesheet" href="css/app.css?v=20261212b">
-<link rel="stylesheet" href="css/screens.css?v=20261212b">
+<link rel="stylesheet" href="css/tokens.css?v=20261212e">
+<link rel="stylesheet" href="css/app.css?v=20261212e">
+<link rel="stylesheet" href="css/screens.css?v=20261212e">
 </head>
 <body>
 <div class="device" id="device">
@@ -162,7 +162,6 @@
       <div class="top-space"></div>
       <div class="header">
         <button class="back pressable" type="button" data-back aria-label="뒤로"><img src="assets/icon-back.svg" alt=""></button>
-        <h1 class="title t-md-sb">모델 정보</h1>
       </div>
       <div class="scroll model-scroll">
         <div class="model-info">
@@ -240,11 +239,32 @@
         </div>
         <div class="mc-stage">
           <div class="mc-add" aria-hidden="true"><span class="glass mc-plus-lg"><img src="assets/icon-plus-26.svg" alt=""></span></div>
-          <div class="dc mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
-            <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
-            <img class="dc-img" src="assets/s7/item-3.png" alt="" draggable="false">
-            <span class="dc-tag t-3xs-m">NEW</span>
-            <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
+          <div class="dc mc-card" id="mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
+            <div class="dc-inner">
+              <div class="dc-face dc-front">
+                <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+                <img class="dc-img" src="assets/s7/item-3.png" alt="" draggable="false">
+                <span class="dc-tag t-3xs-m">NEW</span>
+                <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
+                <button class="mc-flip-hit" type="button" id="mc-flip" aria-label="내 기록 보기"></button>
+              </div>
+              <div class="dc-face dc-back">
+                <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+                <div class="dc-plate"><span class="dc-rec-t">내 기록</span>
+                  <button class="dc-flipbtn" type="button" id="mc-unflip" aria-label="앞면 보기"><img src="assets/s7/icon-refresh.svg" alt=""></button>
+                  <div class="dc-thumbs"><span class="dc-thumb"><img src="assets/s7/thumb-fx77.png" alt=""></span></div>
+                  <div class="dc-rows">
+                    <div class="dc-row"><span>구매일</span><b>2026.12.12</b></div>
+                    <div class="dc-row"><span>상태</span><b>보통</b></div>
+                    <div class="dc-row"><span>애정도</span><span class="dc-love" role="img" aria-label="애정도 4/5"><img src="assets/s7/love-1.svg" alt=""><img src="assets/s7/love-2.svg" alt=""><img src="assets/s7/love-3.svg" alt=""><img src="assets/s7/love-4.svg" alt=""><img src="assets/s7/love-off.svg" alt=""></span></div>
+                    <p class="dc-memo">파랑 처돌이라 찾아보다가 예뻐서
+구매해봤는데 성능도 좋고 크기도
+작아서 맘에 들어요.</p>
+                  </div>
+                </div>
+                <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
+              </div>
+            </div>
           </div>
           <button class="glass mc-plus pressable" type="button" data-open="method" aria-label="수집품 추가"><img src="assets/icon-plus-20b.svg" alt=""></button>
         </div>
@@ -406,6 +426,6 @@
   </div>
 
 </div>
-<script src="js/app.js?v=20261212b"></script>
+<script src="js/app.js?v=20261212e"></script>
 </body>
 </html>

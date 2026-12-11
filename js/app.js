@@ -19,7 +19,9 @@
       <div class="glass tabbar">
         <span class="pill" style="transform:translateX(${idx * 100}%)"></span>
         ${TABS.map((t) => `
-          ${inModel && t.key !== cur
+          ${inModel && t.key === 'collection'
+            ? `<button class="tab t-4xs-m" type="button" data-go="mycol"><img class="on" src="assets/${t.on}" alt=""><img class="off" src="assets/${t.off}" alt="">${t.label}</button>`
+            : inModel && t.key !== cur
             ? `<div class="tab is-inert t-4xs-m"><img class="on" src="assets/${t.on}" alt=""><img class="off" src="assets/${t.off}" alt="">${t.label}</div>`
             : `<button class="tab t-4xs-m${t.key === cur ? ' is-on' : ''}" type="button" data-tab="${t.key}" ${t.key === cur ? 'aria-current="page"' : ''}>
             <img class="on" src="assets/${t.on}" alt=""><img class="off" src="assets/${t.off}" alt="">${t.label}
@@ -613,6 +615,16 @@
     img.addEventListener('error', fallback);
     if (img.complete && !img.naturalWidth) fallback();
   });
+
+  /* 내 컬렉션 보기: 카드 누르면 뒷면 "내 기록", 새로고침 버튼으로 앞면 */
+  (() => {
+    const card = $('#mc-card'), toBack = $('#mc-flip'), toFront = $('#mc-unflip');
+    const flip = (on) => { card.classList.toggle('is-flipped', on); (on ? toFront : toBack).focus({ preventScroll: true }); };
+    toBack.addEventListener('click', () => flip(true));
+    toFront.addEventListener('click', () => flip(false));
+    // 새로 들어올 때는 앞면부터
+    document.addEventListener('click', (e) => { if (e.target.closest('[data-go="mycol"]')) card.classList.remove('is-flipped'); }, true);
+  })();
 
   /* 내 컬렉션 보기: 눈금자(장식) — S7 과 같은 간격 */
   (() => {
