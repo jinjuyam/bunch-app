@@ -15,7 +15,7 @@
       if (kOf() < KMIN && canvas.classList.contains('is-low')) canvas.classList.add('is-tight');
       const k = Math.max(KMIN, Math.min(KMAX, kOf()));
       const off = Math.max(0, (area.clientHeight - BASE_H * k) / 2) + TOP * k;
-      group.style.transform = `translateY(${off.toFixed(2)}px) scale(${k.toFixed(4)})`;
+      group.style.top = `${off.toFixed(2)}px`; // 카드 묶음 위치 (크기는 --k 로)
       const top = area.offsetTop + off;
       canvas.style.setProperty('--k', k.toFixed(4));
       canvas.style.setProperty('--card-top', `${top.toFixed(2)}px`);
@@ -448,6 +448,7 @@
     }
 
     let pos = START, shown = -1, anim = 0, flipped = -1;
+    let cardK = 1; // 카드 배율 (fitCards)
     const wished = new Set();
     const setWishText = (idx) => {
       const n = D_ITEMS[idx].wish + (wished.has(idx) ? 1 : 0);
@@ -500,15 +501,15 @@
       const flat = reduce.matches;
       cards.forEach((el, i) => {
         const d = i - pos, a = Math.min(Math.abs(d), 1);
-        const w = C_W - (C_W - S_W) * a, h = C_H - (C_H - S_H) * a;   // 크기 자체를 보간
+        const w = (C_W - (C_W - S_W) * a) * cardK, h = (C_H - (C_H - S_H) * a) * cardK;   // 크기 자체를 보간 · 배율
         const ad = Math.abs(d);
-        const cx = Math.sign(d) * (ad <= 1 ? STEP * ad : STEP + FAR * (ad - 1)); // 8px 간격 유지
+        const cx = Math.sign(d) * (ad <= 1 ? STEP * ad : STEP + FAR * (ad - 1)) * cardK; // 8px 간격 유지 · 배율
         const r = flat ? 0 : Math.sign(d) * SIDE_TILT * a;     // 카드 중심 기준 회전(시안)
         el.style.width = `${w}px`; el.style.height = `${h}px`;
         el.style.setProperty('--a', a.toFixed(3));
         el.style.setProperty('--shx', `${(-5 + 6 * a).toFixed(2)}px`); // 그림자: 가운데 -5 4 10, 옆 1 4 10
         el.style.transformOrigin = 'center center';
-        el.style.transform = `translate(${cx - w / 2}px, ${TOP0 + DROP * a}px) rotate(${r}deg)`;
+        el.style.transform = `translate(${cx - w / 2}px, ${(TOP0 + DROP * a) * cardK}px) rotate(${r}deg)`;
         el.style.opacity = String(1 - (1 - SIDE_OPACITY) * a);
         el.style.zIndex = String(i === flipped ? 60 : 10 + i); // 시안 겹침: 왼쪽 < 가운데 < 오른쪽, 뒤집힌 카드는 맨 위
       });
@@ -609,8 +610,7 @@
       el.addEventListener('pointerup', (e) => end(e, false));
       el.addEventListener('pointercancel', (e) => end(e, true));
     };
-    let cardK = 1;
-    fitCards($('#s-detail .detail-canvas'), stage, track, (k) => { cardK = k; });
+    fitCards($('#s-detail .detail-canvas'), stage, track, (k) => { cardK = k; render(); });
     bindDrag(stage, () => STEP * cardK, (e) => {      // 양옆 카드: 가운데로 이동만 · 가운데 카드: 뒤집기
       if (e.target.closest('button')) return; // 북마크·뒤집기 버튼은 click 에서 처리
       const c = e.target.closest('.dc');
