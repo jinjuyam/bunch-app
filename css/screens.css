@@ -221,11 +221,7 @@
 .filters{margin-top:var(--sp-12);display:flex;gap:var(--sp-8);overflow-x:auto;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .col-cards{margin-top:var(--sp-24);display:flex;flex-direction:column;gap:var(--sp-16)}
-.col-card{position:relative;display:block;width:100%;border-radius:var(--r-16)}
-.col-hit{display:block;width:100%;border-radius:var(--r-16)}
-.col-hit img{display:block}
-/* 카드 그림 속 하트+숫자 자리(오른쪽 위)를 덮는 44px 터치 영역 — 모양은 그림 그대로 */
-.col-like{position:absolute;right:1.14%;top:3.83%;width:16%;height:21.05%;min-height:44px;border-radius:var(--r-8)}
+.col-card{display:block;width:100%;border-radius:var(--r-16)}
 .col-card img{width:100%;height:auto}
 
 /* ═════════ S7 공개 컬렉션 상세 ═════════ */
@@ -506,6 +502,3 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
   #s-mycol .mc-card.is-flipped .mc-front{opacity:0}
   #s-mycol .mc-card.is-flipped .mc-back{opacity:1}
 }
-/* 모델 정보 · 내 컬렉션 보기: 누르면 살짝 어두워짐 */
-#s-model .pressable:active,#s-mycol .pressable:active{filter:brightness(.94)}
-#s-model .col-like:active{background:rgba(18,23,38,.06)}
