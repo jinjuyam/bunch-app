@@ -7,9 +7,9 @@
 <title>bunch</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=20261212b">
-<link rel="stylesheet" href="css/app.css?v=20261212b">
-<link rel="stylesheet" href="css/screens.css?v=20261212b">
+<link rel="stylesheet" href="css/tokens.css?v=20261212c">
+<link rel="stylesheet" href="css/app.css?v=20261212c">
+<link rel="stylesheet" href="css/screens.css?v=20261212c">
 </head>
 <body>
 <div class="device" id="device">
@@ -223,36 +223,47 @@
     <!-- ═════ 컬렉션 탭 ═════ -->
     <!-- ═════ 내 컬렉션 보기 (823:7684) ═════ -->
     <section class="screen" id="s-mycol" aria-label="내 컬렉션 Y2K Digicams">
-      <div class="detail-canvas">
+      <div class="detail-canvas mc-canvas">
         <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
         <div class="mc-header">
-          <button class="mc-back pressable" type="button" data-go="collection" aria-label="뒤로"><img src="assets/icon-back.svg" alt=""></button>
-          <button class="mc-more pressable" type="button" data-dead="더보기" aria-label="더보기"><img src="assets/icon-more-24.svg" alt=""></button>
-        </div>
-        <div class="detail-info">
-          <h1 class="t t-2xl-b">Y2K Digicams</h1>
-          <p class="d t-2xs-r">취향이 하나씩 모이고 있어요</p>
-          <div class="detail-author t-3xs-r">수집품 1 · 컬렉션 1</div>
-        </div>
-        <div class="detail-actions">
-          <button class="mc-chip pressable" type="button" data-dead="전체"><span class="k">전체</span> <span class="n">1</span></button>
-          <button class="mc-chip is-on pressable" type="button" aria-pressed="true"><span class="k">Y2K Digicams</span> <span class="n">1</span></button>
-        </div>
-        <div class="mc-stage">
-          <div class="mc-add" aria-hidden="true"><span class="glass mc-plus-lg"><img src="assets/icon-plus-26.svg" alt=""></span></div>
-          <div class="dc mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
-            <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
-            <img class="dc-img" src="assets/s7/item-3.png" alt="" draggable="false">
-            <span class="dc-tag t-3xs-m">NEW</span>
-            <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
+          <button class="mc-icon pressable" type="button" data-go="collection" aria-label="뒤로"><img src="assets/mycol/icon-chevron-left-24.svg" alt=""></button>
+          <div class="mc-header-r">
+            <button class="mc-icon pressable" type="button" data-open="method" aria-label="수집품 추가"><img src="assets/mycol/icon-plus-24.svg" alt=""></button>
+            <button class="mc-icon pressable" type="button" data-dead="더보기" aria-label="더보기"><img src="assets/mycol/icon-ellipsis-24.svg" alt=""></button>
           </div>
-          <button class="glass mc-plus pressable" type="button" data-open="method" aria-label="수집품 추가"><img src="assets/icon-plus-20b.svg" alt=""></button>
         </div>
-        <div class="item-info">
-          <h2 class="t-md-b">파나소닉 루믹스 FX77</h2>
-          <p class="d t-2xs-r">2011 · 카메라 · 상태 양호</p>
-          <button class="wish mc-wish t-2xs-r pressable" type="button" data-go="model"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span class="mc-wish-t">같은 수집품 가진 컬렉터 128명<img src="assets/icon-chevron-s7.svg" alt=""></span></button>
-          <button class="rec-chip t-xs-m pressable" type="button" data-dead="기록 보기">기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
+        <div class="mc-info">
+          <h1 class="t-2xl-b">Y2K Digicams</h1>
+          <p class="mc-desc t-xs-r">취향이 하나씩 모이고 있어요</p>
+          <p class="mc-meta t-2xs-r">수집품 1 · 공개</p>
+        </div>
+        <div class="dc mc-card" id="mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
+          <div class="dc-inner">
+            <div class="dc-face mc-front">
+              <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+              <img class="mc-img" src="assets/s7/item-3.png" alt="" draggable="false">
+              <span class="mc-no t-4xs-r">No.01</span>
+              <button class="mc-hit" type="button" id="mc-flip" aria-label="내 기록 보기"></button>
+            </div>
+            <div class="dc-face mc-back">
+              <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+              <div class="mc-plate">
+                <div class="mc-plate-h"><span class="mc-rec-t">내 기록</span>
+                  <button class="mc-front-btn t-3xs-m pressable" type="button" id="mc-unflip"><img src="assets/mycol/icon-refresh-cw-16.svg" alt="">앞면</button>
+                </div>
+                <div class="mc-row"><span>구매일</span><b>2026.12.12</b></div>
+                <div class="mc-row"><span>상태</span><b>보통</b></div>
+                <div class="mc-row"><span>애정도</span><span class="mc-love" role="img" aria-label="애정도 4/5"><svg class="on" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg class="on" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg class="on" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg class="on" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><svg class="" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span></div>
+                <p class="mc-memo">파랑 처돌이라 찾아보다가 예뻐서 구매해봤는데 성능도 좋고 크기도 작아서 맘에 들어요.</p>
+              </div>
+              <span class="mc-no t-4xs-r">No.01</span>
+            </div>
+          </div>
+        </div>
+        <div class="mc-item">
+          <h2 class="t-lg-b">파나소닉 루믹스 FX77</h2>
+          <p class="mc-item-d t-xs-r">2011 · 카메라 · 상태 보통</p>
+          <button class="mc-collectors t-2xs-r pressable" type="button" data-go="model"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span>같은 수집품 가진 컬렉터 128명<img class="chev" src="assets/mycol/icon-chevron-right-16.svg" alt=""></button>
         </div>
         <div class="ruler mc-ruler" aria-hidden="true"><div class="ruler-track" id="mc-ruler-track"></div><span class="cur"></span><span class="val"><b class="num"><span>01</span></b> / <span>01</span></span></div>
       </div>
@@ -406,6 +417,6 @@
   </div>
 
 </div>
-<script src="js/app.js?v=20261212b"></script>
+<script src="js/app.js?v=20261212c"></script>
 </body>
 </html>

@@ -614,6 +614,17 @@
     if (img.complete && !img.naturalWidth) fallback();
   });
 
+  /* 내 컬렉션 보기: 카드 누르면 뒷면 "내 기록", [앞면] 누르면 돌아옴 */
+  (() => {
+    const card = $('#mc-card'), toBack = $('#mc-flip'), toFront = $('#mc-unflip');
+    const flip = (on) => {
+      card.classList.toggle('is-flipped', on);
+      (on ? toFront : toBack).focus({ preventScroll: true });
+    };
+    toBack.addEventListener('click', () => flip(true));
+    toFront.addEventListener('click', () => flip(false));
+  })();
+
   /* 내 컬렉션 보기: 눈금자(장식) — S7 과 같은 간격 */
   (() => {
     const tr = $('#mc-ruler-track'), TICK = 31, MINOR = 4.13, HEIGHTS = [4, 6, 8, 10, 5];
