@@ -2,6 +2,29 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* S7 · 내 컬렉션 보기: 카드 영역 높이에 맞춰 카드 배율(k) 계산
+     기준(k=1): 카드 240×318, 영역 높이 416(카드 위 40 + 카드 318 + 아래 58 — 양옆 기운 카드 자리)
+     k = min(영역 높이/416, 화면 너비 64%/240) → 카드 너비 200~280 */
+  const fitCards = (canvas, area, group, onK) => {
+    const BASE_H = 416, TOP = 40, CW = 240, CH = 318, KMIN = 200 / CW, KMAX = 280 / CW;
+    const apply = () => {
+      canvas.classList.toggle('is-low', canvas.clientHeight <= 700);
+      canvas.classList.remove('is-tight');
+      const kOf = () => Math.min(area.clientHeight / BASE_H, (0.64 * area.clientWidth) / CW);
+      if (kOf() < KMIN && canvas.classList.contains('is-low')) canvas.classList.add('is-tight');
+      const k = Math.max(KMIN, Math.min(KMAX, kOf()));
+      const off = Math.max(0, (area.clientHeight - BASE_H * k) / 2) + TOP * k;
+      group.style.transform = `translateY(${off.toFixed(2)}px) scale(${k.toFixed(4)})`;
+      const top = area.offsetTop + off;
+      canvas.style.setProperty('--k', k.toFixed(4));
+      canvas.style.setProperty('--card-top', `${top.toFixed(2)}px`);
+      canvas.style.setProperty('--card-bottom', `${(top + CH * k).toFixed(2)}px`);
+      if (onK) onK(k);
+    };
+    new ResizeObserver(apply).observe(canvas);
+    apply();
+  };
   const device = $('#device');
   const cssMs = (name) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
 
@@ -550,6 +573,7 @@
 
     /* 드래그: 카드(240px = 1장) · 눈금자(31px = 1장, 반대로 문지르면 같은 방향) */
     const bindDrag = (el, unit, onTap) => {
+      const unitPx = () => (typeof unit === 'function' ? unit() : unit); // 카드 배율이 바뀌면 한 장 거리도 바뀜
       let id = null, startX = 0, startY = 0, startPos = 0, moved = false, samples = [];
       el.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
@@ -562,7 +586,7 @@
         const dx = e.clientX - startX;
         if (!moved && Math.abs(dx) > 6) { moved = true; el.setPointerCapture(id); el.classList.add('is-dragging'); }
         if (!moved) return;
-        pos = rubber(startPos - dx / unit);
+        pos = rubber(startPos - dx / unitPx());
         render();
         samples.push({ x: e.clientX, t: e.timeStamp });
         while (samples.length > 2 && e.timeStamp - samples[0].t > 90) samples.shift();
@@ -576,7 +600,7 @@
         }
         const a = samples[0], b = samples[samples.length - 1];
         const vpx = b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0;   // px/ms
-        const vIdx = (-vpx / unit) * 1000;                          // 장/초
+        const vIdx = (-vpx / unitPx()) * 1000;                          // 장/초
         const base = clampIdx(Math.round(startPos));
         let target = Math.round(pos);
         if (Math.abs(vpx) > 0.35 && Math.abs(e.clientX - startX) > 10) target = base + (vpx < 0 ? 1 : -1); // 튕기면 한 장
@@ -585,7 +609,9 @@
       el.addEventListener('pointerup', (e) => end(e, false));
       el.addEventListener('pointercancel', (e) => end(e, true));
     };
-    bindDrag(stage, STEP, (e) => {      // 양옆 카드: 가운데로 이동만 · 가운데 카드: 뒤집기
+    let cardK = 1;
+    fitCards($('#s-detail .detail-canvas'), stage, track, (k) => { cardK = k; });
+    bindDrag(stage, () => STEP * cardK, (e) => {      // 양옆 카드: 가운데로 이동만 · 가운데 카드: 뒤집기
       if (e.target.closest('button')) return; // 북마크·뒤집기 버튼은 click 에서 처리
       const c = e.target.closest('.dc');
       const i = c ? cards.indexOf(c) : -1;
@@ -615,6 +641,9 @@
     img.addEventListener('error', fallback);
     if (img.complete && !img.naturalWidth) fallback();
   });
+
+  /* 내 컬렉션 보기: 카드 크기를 화면 높이에 맞춤 */
+  fitCards($('#s-mycol .detail-canvas'), $('#s-mycol .mc-area'), $('#s-mycol .mc-stage'));
 
   /* 내 컬렉션 보기: 카드 누르면 뒷면 "내 기록", 새로고침 버튼으로 앞면 */
   (() => {
