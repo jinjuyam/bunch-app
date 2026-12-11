@@ -476,7 +476,7 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
 #s-mycol .mc-card{background:none;overflow:visible;perspective:1000px}
 #s-mycol .dc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
 #s-mycol .mc-card.is-flipped .dc-inner{transform:rotateY(180deg)}
-#s-mycol .dc-face{position:absolute;inset:0;border-radius:var(--r-16);overflow:hidden;background:var(--c-card-mist);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#s-mycol .dc-face{position:absolute;inset:0;border-radius:var(--r-12);overflow:hidden;background:var(--c-mycol-card);box-shadow:-5px 4px 10px var(--c-card-shadow);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #s-mycol .dc-back{transform:rotateY(180deg)}
 #s-mycol .mc-card:not(.is-flipped) .dc-back,#s-mycol .mc-card.is-flipped .dc-front{pointer-events:none}
 #s-mycol .mc-flip-hit{position:absolute;inset:0;cursor:pointer}
@@ -501,3 +501,19 @@ textarea.memo{display:block;height:80px;min-height:80px;border:0;outline:none;re
   #s-mycol .mc-card.is-flipped .dc-front{opacity:0}
   #s-mycol .mc-card.is-flipped .dc-back{opacity:1}
 }
+/* 내 컬렉션 보기 — 피그마 823:7684 위치 (헤더 위쪽 = top-inset) */
+#s-mycol .detail-actions{top:calc(var(--top-inset) + 133px)}
+#s-mycol .mc-stage{top:calc(var(--top-inset) + 226px)}
+#s-mycol .item-info{top:calc(var(--top-inset) + 600px)}
+#s-mycol .item-info .d{margin-top:0}
+#s-mycol .dc-tag{color:var(--c-tag-text)}
+.mc-photo{position:absolute;left:20px;top:50%;width:200px;height:180px;transform:translateY(-50%);pointer-events:none}
+.mc-shade{position:absolute;left:9px;top:37px;width:182px;height:103px;border-radius:var(--r-8);background:var(--c-fx-shade);filter:blur(2.4px);mix-blend-mode:multiply}
+.mc-photo img{position:absolute;left:50%;top:calc(50% - .5px);width:220px;height:165px;max-width:none;transform:translate(-50%,-50%)}
+/* 눈금자 — S7 과 같은 모양 (가는 눈금만, 가운데 현재 선) */
+#s-mycol .ruler-track i{bottom:-3px}
+#s-mycol .ruler .cur{left:calc(50% - .5px);top:24px;width:3px;height:44px;transform:translateX(-50%);background:var(--text-title)}
+#s-mycol .r-fade{position:absolute;top:-8px;width:76px;height:76px;pointer-events:none}
+#s-mycol .r-fade-l{left:-56.13px;background:linear-gradient(to right,var(--c-ruler-fade),transparent)}
+#s-mycol .r-fade-r{right:-52.88px;background:linear-gradient(to left,var(--c-ruler-fade),transparent)}
+#s-mycol .detail-info .t{color:var(--c-ink)}

@@ -47,7 +47,8 @@
   --c-plate:rgba(253,253,253,.75);/* S7 카드 뒷면 판 #FDFDFDBF */
   --c-plate-line:#d6dee0;        /* S7 카드 뒷면 구분선 */
   --c-glass-btn:rgba(255,255,255,.8); /* S7 뒤집기 버튼 #FFFFFFCC */
-  --c-fx-shade:#d5e1e4;          /* S7 루믹스 사진 아래 그림자판 */
+  --c-fx-shade:#d5e1e4;
+  --c-mycol-card:#d3dde3;         /* 내 컬렉션 카드 바탕 (피그마 823:7713) */          /* S7 루믹스 사진 아래 그림자판 */
   --c-ruler-fade:#fdfdfd;        /* S7 눈금자 양끝 흐림 */
   --c-dim:rgba(15,15,31,.3);
   --c-dim-back:rgba(15,15,31,.2);

@@ -628,19 +628,12 @@
 
   /* 내 컬렉션 보기: 눈금자(장식) — S7 과 같은 간격 */
   (() => {
-    const tr = $('#mc-ruler-track'), TICK = 31, MINOR = 4.13, HEIGHTS = [4, 6, 8, 10, 5];
+    const tr = $('#mc-ruler-track'), MINOR = 5.04, HEIGHTS = [5, 7, 10, 12, 6];
     for (let x = -260, k = 0; x <= 260; x += MINOR, k++) {
-      if (Math.abs(x - Math.round(x / TICK) * TICK) < 3) continue;
+      if (Math.abs(x) < 8) continue; // 가운데 현재 선 자리는 비움
       const t = document.createElement('i');
       t.style.left = `${x.toFixed(2)}px`;
       t.style.height = `${HEIGHTS[k % HEIGHTS.length]}px`;
-      tr.appendChild(t);
-    }
-    for (let i = -8; i <= 8; i++) {
-      if (i === 0) continue; // 가운데는 현재 위치 선
-      const t = document.createElement('i');
-      t.className = 'item';
-      t.style.left = `${i * TICK}px`;
       tr.appendChild(t);
     }
   })();

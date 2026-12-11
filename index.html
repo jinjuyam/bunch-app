@@ -7,9 +7,9 @@
 <title>bunch</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/tokens.css?v=20261212e">
-<link rel="stylesheet" href="css/app.css?v=20261212e">
-<link rel="stylesheet" href="css/screens.css?v=20261212e">
+<link rel="stylesheet" href="css/tokens.css?v=20261212f">
+<link rel="stylesheet" href="css/app.css?v=20261212f">
+<link rel="stylesheet" href="css/screens.css?v=20261212f">
 </head>
 <body>
 <div class="device" id="device">
@@ -223,15 +223,15 @@
     <!-- ═════ 내 컬렉션 보기 (823:7684) ═════ -->
     <section class="screen" id="s-mycol" aria-label="내 컬렉션 Y2K Digicams">
       <div class="detail-canvas">
-        <div class="d-glow" aria-hidden="true"><img src="images/card-glow.png" alt=""></div>
+        <div class="glow s7-glow" aria-hidden="true"><div class="glow-inner"><img src="assets/mycol/bg-glow.svg" alt=""></div></div>
         <div class="mc-header">
           <button class="mc-back pressable" type="button" data-go="collection" aria-label="뒤로"><img src="assets/icon-back.svg" alt=""></button>
           <button class="mc-more pressable" type="button" data-dead="더보기" aria-label="더보기"><img src="assets/icon-more-24.svg" alt=""></button>
         </div>
         <div class="detail-info">
           <h1 class="t t-2xl-b">Y2K Digicams</h1>
-          <p class="d t-2xs-r">취향이 하나씩 모이고 있어요</p>
-          <div class="detail-author t-3xs-r">수집품 1 · 컬렉션 1</div>
+          <p class="d t-xs-r">취향이 하나씩 모이고 있어요</p>
+          <div class="detail-author t-2xs-r">수집품 1 · 공개</div>
         </div>
         <div class="detail-actions">
           <button class="mc-chip pressable" type="button" data-dead="전체"><span class="k">전체</span> <span class="n">1</span></button>
@@ -242,14 +242,14 @@
           <div class="dc mc-card" id="mc-card" role="group" aria-label="No.01 파나소닉 루믹스 FX77">
             <div class="dc-inner">
               <div class="dc-face dc-front">
-                <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
-                <img class="dc-img" src="assets/s7/item-3.png" alt="" draggable="false">
-                <span class="dc-tag t-3xs-m">NEW</span>
+                <div class="dc-g1"><img src="assets/mycol/glow-1.svg" alt=""></div><div class="dc-g2"><img src="assets/mycol/glow-2.svg" alt=""></div>
+                <div class="mc-photo"><span class="mc-shade"></span><img src="assets/mycol/item-fx-cam.png" alt="" draggable="false"></div>
+                <span class="dc-tag t-3xs-m">카메라</span>
                 <span class="dc-no t-4xs-r">No.01</span><span class="dc-since t-4xs-r">Since.2011</span>
                 <button class="mc-flip-hit" type="button" id="mc-flip" aria-label="내 기록 보기"></button>
               </div>
               <div class="dc-face dc-back">
-                <div class="dc-g1"><img src="assets/s7/glow-4.svg" alt=""></div><div class="dc-g2"><img src="assets/s7/glow-5.svg" alt=""></div>
+                <div class="dc-g1"><img src="assets/mycol/glow-1.svg" alt=""></div><div class="dc-g2"><img src="assets/mycol/glow-2.svg" alt=""></div>
                 <div class="dc-plate"><span class="dc-rec-t">내 기록</span>
                   <button class="dc-flipbtn" type="button" id="mc-unflip" aria-label="앞면 보기"><img src="assets/s7/icon-refresh.svg" alt=""></button>
                   <div class="dc-thumbs"><span class="dc-thumb"><img src="assets/s7/thumb-fx77.png" alt=""></span></div>
@@ -270,11 +270,10 @@
         </div>
         <div class="item-info">
           <h2 class="t-md-b">파나소닉 루믹스 FX77</h2>
-          <p class="d t-2xs-r">2011 · 카메라 · 상태 양호</p>
+          <p class="d t-xs-r">2011 · 카메라 · 상태 보통</p>
           <button class="wish mc-wish t-2xs-r pressable" type="button" data-go="model"><span class="avatars"><img src="assets/avatar-a.png" alt=""><img src="assets/avatar-b.png" alt=""><img src="assets/avatar-c.png" alt=""></span><span class="mc-wish-t">같은 수집품 가진 컬렉터 128명<img src="assets/icon-chevron-s7.svg" alt=""></span></button>
-          <button class="rec-chip t-xs-m pressable" type="button" data-dead="기록 보기">기록 보기<img src="assets/icon-chevron-s7.svg" alt=""></button>
         </div>
-        <div class="ruler mc-ruler" aria-hidden="true"><div class="ruler-track" id="mc-ruler-track"></div><span class="cur"></span><span class="val"><b class="num"><span>01</span></b> / <span>01</span></span></div>
+        <div class="ruler mc-ruler" aria-hidden="true"><div class="ruler-track" id="mc-ruler-track"></div><span class="r-fade r-fade-l"></span><span class="r-fade r-fade-r"></span><span class="cur"></span><span class="val"><b class="num"><span>01</span></b> / <span>01</span></span></div>
       </div>
     </section>
 
@@ -426,6 +425,6 @@
   </div>
 
 </div>
-<script src="js/app.js?v=20261212e"></script>
+<script src="js/app.js?v=20261212f"></script>
 </body>
 </html>
